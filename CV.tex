@@ -1,153 +1,11 @@
-	% Copyright 2010 Carlos Contreras Bolton (ccontreras.bolton@gmail.com).
+% Copyright 2010 Carlos Contreras Bolton (ccontreras.bolton@gmail.com).
 %
 % This work may be distributed and/or modified under the
 % conditions of the LaTeX Project Public License version 1.3c,
 % available at http://www.latex-project.org/lppl/.
 
-\hyphenpenalty=5000
-\tolerance=1000
 \documentclass[11pt,a4paper]{moderncv}
-% moderncv themes
-\moderncvtheme{casual}                 % optional argument are 'blue' (default), 'orange', 'red', 'green', 'grey' and 'roman' (for roman fonts, instead of sans serif fonts)
-% \moderncvtheme[green]{classic}                % idem
-\usepackage{luatexbase}
-\usepackage{microtype}
-\usepackage[utf8]{inputenc}                   % replace by the encoding you are using
-\usepackage[english, spanish]{babel}
-\usepackage{datetime}
-\usepackage[numbers]{natbib}
-\usepackage[resetlabels]{multibib}
-%%%------------------------------------------------------------------
-%%% Reverse numbering of bibliography
-\usepackage{etaremune}
-\usepackage{etoolbox}
-
-\makeatletter
-\AtBeginDocument{%%% natbib redefines the environment there
-\renewenvironment{thebibliography}[1]
- {\bibsection\parindent\z@\bibpreamble\bibfont
-  \settowidth{\dimen0}{#1.}%
-  \setlength{\dimen2}{\dimen0}%
-  \addtolength{\dimen2}{\labelsep}
-  \begin{etaremune}[labelwidth=\dimen0,leftmargin=\dimen2]
-  \ifNAT@openbib
-    \renewcommand\newblock{\par}%
-  \else
-    \renewcommand\newblock{\hskip.11em \@plus .33em \@minus .07em}%
-  \fi
-  \sloppy
-  \clubpenalty4000
-  \widowpenalty4000
-  \sfcode`\.\@m
-  \let\NAT@bibitem@first@sw\@firstoftwo
-  \let\citeN\cite\let\shortcite\cite\let\citeasnoun\cite}
- {\bibitem@fin\bibpostamble
-  \def\@noitemerr{\PackageWarning{natbib}{Empty `thebibliography' environment}}%
-  \end{etaremune}
-  \bibcleanup}
-}%%% end of \AtBeginDocument
-
-%%% patch \@lbibitem to use only \item (for etaremune)
-\patchcmd{\@lbibitem}{\item[\hfil\NAT@anchor{#2}{\NAT@num}]}{\item}{}{}
-\makeatother
-
-% adjust the page margins
-\setlength{\hintscolumnwidth}{3.1cm}                % if you want to change the width of the column with the dates
-\usepackage[scale=0.8]{geometry}
-\usepackage{gensymb}
-\usepackage{footmisc} % enabling footnotes.
-\usepackage{academicons}
-\usepackage{ifthen}
-% fontawesome5 ya lo carga moderncv (no cargar fontawesome v4: son incompatibles)
-
-\recomputelengths                             % required when changes are made to page layout lengths
-
-\definecolor{links}{rgb}{0.22,0.45,0.70}% light blue
-%% \definecolor{links}{HTML}{2A1B81}
-\renewcommand*{\emailsymbol}         {{\small\faEnvelope}~}
-\newcommand{\myurl}[1]{\href{#1}{\color{color1} #1}}
-\newcommand{\myurls}[2]{\href{#1}{\color{color1} #2}}
-\newcommand{\myurlf}[1]{\href{#1}{\color{color1} \faFilePdf #1}}
-
-\newcommand{\AddressOfficial}{Edmundo Larenas 219, Concepción 4070409, Chile}
-\newcommand{\correo}{carlos.contreras.b@udec.cl}
-% personal data
-\firstname{Carlos}
-\familyname{Contreras Bolton}
-% \title{Resumé title (optional)}               % optional, remove the line if not wanted
-\address{\AddressOfficial}{}    % optional, remove the line if not wanted
-% \mobile{mobile (optional)}                    % optional, remove the line if not wanted
-
-% \phone{+39 3387479471}                      % optional, remove the line if not wanted
-% \fax{fax (optional)}                          % optional, remove the line if not wanted
-\email{\correo}             % optional, remove / comment the line if not wanted
-% \extrainfo{additional information (optional)} % optional, remove the line if not wanted
-% \photo[64pt]{picture}                         % '64pt' is the height the picture must be resized to and 'picture' is the name of the picture file; optional, remove the line if not wanted
-% \quote{"They can kill you, but the legalities of eating you are quite a bit dicier" - David Foster Wallace}                 % optional, remove the line if not wanted
-
-% \nopagenumbers{}                             % uncomment to suppress automatic page numbering for CVs longer than one page
-\newcommand\mybitem[1]{%
-  \parbox[t]{3mm}{\textbullet}\parbox[t]{14cm}{#1}\\[1.6mm]}
-
-\makeatletter % los comandos internos con @ requieren \makeatletter
-\DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
-\DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf}
-\DeclareOldFontCommand{\tt}{\normalfont\ttfamily}{\mathtt}
-\DeclareOldFontCommand{\bf}{\normalfont\bfseries}{\mathbf}
-\DeclareOldFontCommand{\it}{\normalfont\itshape}{\mathit}
-\DeclareOldFontCommand{\sl}{\normalfont\slshape}{\@nomath\sl}
-\DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
-\DeclareRobustCommand*\cal{\@fontswitch\relax\mathcal}
-\DeclareRobustCommand*\mit{\@fontswitch\relax\mathnormal}
-\makeatother
-
-\newtoggle{es}
-\newcommand{\es}[2]{\iftoggle{es}{#1}{#2}}
-
-\newtoggle{short}
-\newcommand{\short}[2]{\iftoggle{short}{#1}{#2}}
-
-\ifthenelse{\equal{\detokenize{cv_es}}{\jobname}}{
-  \toggletrue{es}
-  \newdateformat{monthyeardate}{%
-  \monthname[\THEMONTH] de \THEYEAR}
-
-  \newcommand{\jan}{enero~}
-  \newcommand{\feb}{febrero~}
-  \newcommand{\mar}{marzo~}
-  \newcommand{\apr}{abril~}
-  \newcommand{\may}{mayo~}
-  \newcommand{\jun}{junio~}
-  \newcommand{\jul}{julio~}  
-  \newcommand{\aug}{agosto~}
-  \newcommand{\sep}{septiembre~}
-  \newcommand{\oct}{octubre~}
-  \newcommand{\nov}{noviembre~}
-  \newcommand{\dec}{diciembre~}
-}{
-  \newdateformat{monthyeardate}{%
-  \monthname[\THEMONTH] \THEYEAR}
-  \togglefalse{es}
-  
-  \newcommand{\jan}{January~}
-  \newcommand{\feb}{February~}
-  \newcommand{\mar}{March~}
-  \newcommand{\apr}{April~}
-  \newcommand{\may}{May~}
-  \newcommand{\jun}{June~}
-  \newcommand{\jul}{July~}
-  \newcommand{\aug}{August~}
-  \newcommand{\sep}{September~}
-  \newcommand{\oct}{October~}
-  \newcommand{\nov}{November~}
-  \newcommand{\dec}{December~}
-}
-
-\ifthenelse{\equal{\detokenize{shortCV_en}}{\jobname}}{
-  \toggletrue{short}
-}{
-  \togglefalse{short}
-}
+\input{preamble.tex}
 
 \es{
   \newcites{Sometido,Revista,Libro,Proceeding,Conferencia}{{Artículos sometidos en revistas científicas (bajo revisión)},{Artículos en revistas científicas},{Capítulos de libros},{Conferencias indexadas},{Otras conferencias y charlas internacionales}}
@@ -163,31 +21,31 @@
 \maketitle
 \es {
   \section{Información de contacto}
-  {\bf Profesor Asistente}\\
+  \textbf{Profesor Asistente}\\
   Departamento de Ingeniería Industrial\\%\footnotemark[1]\\
   Universidad de Concepción\\
   \AddressOfficial
 }{
   \section{Contact information}
-  {\bf Assistant Professor}\\
+  \textbf{Assistant Professor}\\
   Departamento de Ingeniería Industrial \\%\footnotemark[1]\\
   Universidad de Concepción\\
   \AddressOfficial
 }
 {
 \section{
-  \myurls{https://scholar.google.es/citations?user=hIl4ixAAAAAJ\&hl}{\aiGoogleScholar} ~~~~
-  \myurls{https://www.scopus.com/authid/detail.uri?authorId=55097104500}{\aiScopusSquare} ~~~~
-  \myurls{https://www.webofscience.com/wos/author/record/706245}{\aiClarivate} ~~~~
-  \myurls{https://www.researchgate.net/profile/Carlos\_Contreras\_Bolton}{\aiResearchGate} ~~~~
-  \myurls{https://orcid.org/0000-0001-9549-4143}{\aiOrcid} ~~~~
-  \myurls{https://dblp.org/pers/hd/b/Bolton:Carlos\_Contreras}{\aidblp} ~~~~
-  \myurls{https://www.linkedin.com/in/carloscontrerasbolton/}{\faLinkedin} ~~~~
-  \myurls{https://github.com/contrerasbolton}{\faGithub}
+  \myurls{\urlScholar}{\aiGoogleScholar} ~~~~
+  \myurls{\urlScopus}{\aiScopusSquare} ~~~~
+  \myurls{\urlClarivate}{\aiClarivate} ~~~~
+  \myurls{\urlResearchGate}{\aiResearchGate} ~~~~
+  \myurls{\urlOrcid}{\aiOrcid} ~~~~
+  \myurls{\urlDblp}{\aidblp} ~~~~
+  \myurls{\urlLinkedin}{\faLinkedin} ~~~~
+  \myurls{\urlGithub}{\faGithub}
   }
-  \faHome~\myurl{https://sites.google.com/view/ccontrerasbolton}\\
+  \faHome~\myurl{\urlHome}\\
   \faEnvelope~\myurl{\correo}\\
-  \faPhone~+56 41 2203616
+  \faPhone~\telefono
   }
 
   \es {
@@ -238,16 +96,16 @@
 \es{
   \section{Proyectos de investigación}
   
-    \cventry{2026}{FOVI: Fomento a la Vinculación Internacional (ANID)}{Consolidación de capacidades científicas en logística resiliente y viabilidad de cadenas de suministro ante el cambio climático}{Código FOVI250059}{{\bf Investigador Asociado}.}{}
-    \cventry{2024 -- 2026}{FONDECYT Iniciación (ANID)}{Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}{Código 11241132}{{\bf Investigador Principal}.}{}
-    \cventry{2023 -- 2026}{FONDECYT Regular (ANID)}{Trajectory-based metaheuristic algorithms for new variants of the VRP}{Código 1230125}{{\bf Co-investigador}.}{}
-    \cventry{2020 -- 2022}{VRID Iniciación (UDEC)}{Generación automática de algoritmos metaheurísticos para variantes del problema del vendedor viajero}{Código 220.097.016-INI}{{\bf Investigador Principal}.}{}
+    \cventry{2026}{FOVI: Fomento a la Vinculación Internacional (ANID)}{Consolidación de capacidades científicas en logística resiliente y viabilidad de cadenas de suministro ante el cambio climático}{Código FOVI250059}{\textbf{Investigador Asociado}.}{}
+    \cventry{2024 -- 2026}{FONDECYT Iniciación (ANID)}{Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}{Código 11241132}{\textbf{Investigador Principal}.}{}
+    \cventry{2023 -- 2026}{FONDECYT Regular (ANID)}{Trajectory-based metaheuristic algorithms for new variants of the VRP}{Código 1230125}{\textbf{Co-investigador}.}{}
+    \cventry{2020 -- 2022}{VRID Iniciación (UDEC)}{Generación automática de algoritmos metaheurísticos para variantes del problema del vendedor viajero}{Código 220.097.016-INI}{\textbf{Investigador Principal}.}{}
 }{
   \section{Research grants} 
-	\cventry{2026}{FOVI: International Partnerships Promotion (ANID)}{Consolidation of scientific capabilities in resilient logistics and viability of supply chains in the face of climate change}{Project number FOVI250059}{{\bf Associate Investigator}.}{}
-      \cventry{2024 -- 2026}{FONDECYT Iniciación (ANID)}{Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}{Project number 11241132}{{\bf Principal Investigator}.}{}
-      \cventry{2023 -- 2026}{FONDECYT Regular (ANID)}{Trajectory-based metaheuristic algorithms for new variants of the VRP}{Project number 1230125}{{\bf Co-investigator}.}{}
-      \cventry{2020 -- 2022}{VRID Iniciación (UDEC)}{Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}{Project number 220.097.016-INI}{{\bf Principal Investigator}.}{}
+	\cventry{2026}{FOVI: International Partnerships Promotion (ANID)}{Consolidation of scientific capabilities in resilient logistics and viability of supply chains in the face of climate change}{Project number FOVI250059}{\textbf{Associate Investigator}.}{}
+      \cventry{2024 -- 2026}{FONDECYT Iniciación (ANID)}{Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}{Project number 11241132}{\textbf{Principal Investigator}.}{}
+      \cventry{2023 -- 2026}{FONDECYT Regular (ANID)}{Trajectory-based metaheuristic algorithms for new variants of the VRP}{Project number 1230125}{\textbf{Co-investigator}.}{}
+      \cventry{2020 -- 2022}{VRID Iniciación (UDEC)}{Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}{Project number 220.097.016-INI}{\textbf{Principal Investigator}.}{}
 }
 %%\newpage
 \es

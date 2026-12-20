@@ -1,0 +1,142 @@
+% Copyright 2010 Carlos Contreras Bolton (ccontreras.bolton@gmail.com).
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License version 1.3c,
+% available at http://www.latex-project.org/lppl/.
+%
+% Preámbulo común de CV.tex, publicaciones.tex y tesis.tex.
+% Se carga justo después de \documentclass[11pt,a4paper]{moderncv}.
+%
+% El idioma y la versión corta se eligen según el nombre del documento (jobname):
+%   *_es      -> español (toggle es)
+%   shortCV_* -> versión corta (toggle short)
+
+\hyphenpenalty=5000
+\tolerance=1000
+
+% ----------------------------------------------------------------------------------
+% Estilo y paquetes
+% ----------------------------------------------------------------------------------
+\moderncvtheme{casual}     % opcional: 'blue' (por defecto), 'orange', 'red', 'green', 'grey', 'roman'
+\usepackage{microtype}
+\usepackage[english, spanish]{babel}
+\usepackage{datetime}
+\usepackage[numbers]{natbib}
+\usepackage[resetlabels]{multibib}
+\usepackage{etaremune}
+\usepackage{etoolbox}
+\usepackage{xstring}
+
+% Numeración inversa de la bibliografía
+\makeatletter
+\AtBeginDocument{%%% natbib redefine el entorno aquí
+\renewenvironment{thebibliography}[1]
+ {\bibsection\parindent\z@\bibpreamble\bibfont
+  \settowidth{\dimen0}{#1.}%
+  \setlength{\dimen2}{\dimen0}%
+  \addtolength{\dimen2}{\labelsep}
+  \begin{etaremune}[labelwidth=\dimen0,leftmargin=\dimen2]
+  \ifNAT@openbib
+    \renewcommand\newblock{\par}%
+  \else
+    \renewcommand\newblock{\hskip.11em \@plus .33em \@minus .07em}%
+  \fi
+  \sloppy
+  \clubpenalty4000
+  \widowpenalty4000
+  \sfcode`\.\@m
+  \let\NAT@bibitem@first@sw\@firstoftwo
+  \let\citeN\cite\let\shortcite\cite\let\citeasnoun\cite}
+ {\bibitem@fin\bibpostamble
+  \def\@noitemerr{\PackageWarning{natbib}{Empty `thebibliography' environment}}%
+  \end{etaremune}
+  \bibcleanup}
+}%%% fin de \AtBeginDocument
+
+% \@lbibitem usa solo \item (para etaremune)
+\patchcmd{\@lbibitem}{\item[\hfil\NAT@anchor{#2}{\NAT@num}]}{\item}{}{}
+\makeatother
+
+% Márgenes y columna de fechas (un documento puede cambiar \hintscolumnwidth
+% después de cargar este archivo, seguido de \recomputelengths)
+\setlength{\hintscolumnwidth}{3.1cm}
+\usepackage[scale=0.8]{geometry}
+\usepackage{gensymb}       % \degree, usado en títulos de los .bib
+\usepackage{footmisc}
+\usepackage{academicons}
+\usepackage{ifthen}
+% fontawesome5 ya lo carga moderncv (no cargar fontawesome v4: son incompatibles)
+\recomputelengths
+
+% Comandos antiguos de fuente ({\bf ...}), aún usados en los .bib
+\makeatletter
+\DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
+\DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf}
+\DeclareOldFontCommand{\tt}{\normalfont\ttfamily}{\mathtt}
+\DeclareOldFontCommand{\bf}{\normalfont\bfseries}{\mathbf}
+\DeclareOldFontCommand{\it}{\normalfont\itshape}{\mathit}
+\DeclareOldFontCommand{\sl}{\normalfont\slshape}{\@nomath\sl}
+\DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
+\DeclareRobustCommand*\cal{\@fontswitch\relax\mathcal}
+\DeclareRobustCommand*\mit{\@fontswitch\relax\mathnormal}
+\makeatother
+
+% ----------------------------------------------------------------------------------
+% Enlaces
+% ----------------------------------------------------------------------------------
+\renewcommand*{\emailsymbol}{{\small\faEnvelope}~}
+\newcommand{\myurl}[1]{\href{#1}{\color{color1} #1}}
+\newcommand{\myurls}[2]{\href{#1}{\color{color1} #2}}
+
+% ----------------------------------------------------------------------------------
+% Datos personales y perfiles (se definen una sola vez aquí)
+% ----------------------------------------------------------------------------------
+\newcommand{\AddressOfficial}{Edmundo Larenas 219, Concepción 4070409, Chile}
+\newcommand{\correo}{carlos.contreras.b@udec.cl}
+\newcommand{\telefono}{+56 41 2203616}
+
+\newcommand{\urlHome}{https://sites.google.com/view/ccontrerasbolton}
+\newcommand{\urlScholar}{https://scholar.google.es/citations?user=hIl4ixAAAAAJ\&hl}
+\newcommand{\urlScopus}{https://www.scopus.com/authid/detail.uri?authorId=55097104500}
+\newcommand{\urlClarivate}{https://www.webofscience.com/wos/author/record/706245}
+\newcommand{\urlWOS}{https://app.webofknowledge.com/author/\#/record/5462071}
+\newcommand{\urlResearchGate}{https://www.researchgate.net/profile/Carlos\_Contreras\_Bolton}
+\newcommand{\urlOrcid}{https://orcid.org/0000-0001-9549-4143}
+\newcommand{\urlDblp}{https://dblp.org/pers/hd/b/Bolton:Carlos\_Contreras}
+\newcommand{\urlLinkedin}{https://www.linkedin.com/in/carloscontrerasbolton/}
+\newcommand{\urlGithub}{https://github.com/contrerasbolton}
+
+\firstname{Carlos}
+\familyname{Contreras Bolton}
+\address{\AddressOfficial}{}
+\email{\correo}
+
+% ----------------------------------------------------------------------------------
+% Idioma (es) y versión corta (short), según el jobname
+% ----------------------------------------------------------------------------------
+\newtoggle{es}
+\newcommand{\es}[2]{\iftoggle{es}{#1}{#2}}
+\newtoggle{short}
+\newcommand{\short}[2]{\iftoggle{short}{#1}{#2}}
+
+\IfEndWith{\jobname}{\detokenize{_es}}{\toggletrue{es}}{\togglefalse{es}}
+\IfBeginWith{\jobname}{\detokenize{shortCV}}{\toggletrue{short}}{\togglefalse{short}}
+
+% Meses (con espacio no separable) y fecha "mes año"
+\es{
+  \newdateformat{monthyeardate}{\monthname[\THEMONTH] de \THEYEAR}
+  \newcommand{\jan}{enero~}      \newcommand{\feb}{febrero~}
+  \newcommand{\mar}{marzo~}      \newcommand{\apr}{abril~}
+  \newcommand{\may}{mayo~}       \newcommand{\jun}{junio~}
+  \newcommand{\jul}{julio~}      \newcommand{\aug}{agosto~}
+  \newcommand{\sep}{septiembre~} \newcommand{\oct}{octubre~}
+  \newcommand{\nov}{noviembre~}  \newcommand{\dec}{diciembre~}
+}{
+  \newdateformat{monthyeardate}{\monthname[\THEMONTH] \THEYEAR}
+  \newcommand{\jan}{January~}    \newcommand{\feb}{February~}
+  \newcommand{\mar}{March~}      \newcommand{\apr}{April~}
+  \newcommand{\may}{May~}        \newcommand{\jun}{June~}
+  \newcommand{\jul}{July~}       \newcommand{\aug}{August~}
+  \newcommand{\sep}{September~}  \newcommand{\oct}{October~}
+  \newcommand{\nov}{November~}   \newcommand{\dec}{December~}
+}
