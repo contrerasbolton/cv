@@ -64,6 +64,7 @@ ENTRY
     title
     type
     volume
+    wos
     year
   }
   {}
@@ -203,6 +204,7 @@ FUNCTION {tie.or.space.prefix}
   swap$
 }
 
+
 INTEGERS { index length }
 STRINGS { str1 str2 char }
 
@@ -233,309 +235,13 @@ FUNCTION {escape.url.characters}
   str1
 }
 
+
 FUNCTION {capitalize}
 { "u" change.case$ "t" change.case$ }
 
 FUNCTION {space.word}
 { " " swap$ * " " * }
- % Here are the language-specific definitions for explicit words.
- % Each function has a name bbl.xxx where xxx is the English word.
- %-------------------------------------------------------------------
- % Begin module:
- % \ProvidesFile{spanish.mbs}[2003/11/06 4.2 (PWD/TB)]
-
- % The language selected here is SPANISH
-FUNCTION {bbl.and}
-{ "\&"}
-
-FUNCTION {bbl.etal}
-{ "et~al." }
-
-FUNCTION {bbl.editors}
-{ "editores" }
-
-FUNCTION {bbl.editor}
-{ "editor" }
-
-FUNCTION {bbl.edby}
-{ "editado por" }
-
-FUNCTION {bbl.edition}
-{ "edici\'on" }
-
-FUNCTION {bbl.volume}
-{ "tomo" }
-
-FUNCTION {bbl.of}
-{ "de" }
-
-FUNCTION {bbl.number}
-{ "n\'umero" }
-
-FUNCTION {bbl.nr}
-{ "n\raise1ex\hbox{\underbar{\scriptsize o}}" }
-
-FUNCTION {bbl.in}
-{ "en" }
-
-FUNCTION {bbl.pages}
-{ "p\'aginas" }
-
-FUNCTION {bbl.page}
-{ "p\'agina" }
-
-FUNCTION {bbl.chapter}
-{ "cap\'{\i}tulo" }
-
-FUNCTION {bbl.techrep}
-{ "Informe T\'ecnico" }
-
-FUNCTION {bbl.mthesis}
-{ "Mag\'ister" }
-
-FUNCTION {bbl.phdthesis}
-{ "Tesis de Ph.D." }
-
-%% Months
-
-MACRO {jan} {"Enero"}
-
-MACRO {feb} {"Febrero"}
-
-MACRO {mar} {"Marzo"}
-
-MACRO {apr} {"Abril"}
-
-MACRO {may} {"Mayo"}
-
-MACRO {jun} {"Junio"}
-
-MACRO {jul} {"Julio"}
-
-MACRO {aug} {"Agosto"}
-
-MACRO {sep} {"Septiembre"}
-
-MACRO {oct} {"Octubre"}
-
-MACRO {nov} {"Noviembre"}
-
-MACRO {dec} {"Diciembre"}
-
-%% Indexing
-
-MACRO {scopus} {"\myurls{https://www.scopus.com/authid/detail.uri?authorId=55097104500}{{Indexada en Scopus}}"}
-
-MACRO {isi} {"\myurls{https://www.webofscience.com/wos/author/record/706245}{Indexada en WoS}"}
-
-MACRO {esci} {"\myurls{https://www.webofscience.com/wos/author/record/706245}{Indexada en WoS-ESCI}"}
-
-MACRO {scielo} {"\myurls{https://search.scielo.org/?q=\%28au\%3A\%28\%22contreras-bolton\%22\%29\%29&lang=e}{Indexada en SciELO}"}
-
-%% Places
-
-MACRO {roma} {"Roma, Italia"}
-
-MACRO {trieste} {"Trieste, Italia"}
-
-MACRO {sorrento} {"Sorrento, Italia"}
-
-MACRO {sardinia} {"Cerdeña, Italia"}
-
-MACRO {bologna} {"Bolonia, Italia"}
-
-MACRO {bangkok} {"Bangkok, Tailandia"}
-
-MACRO {rabat} {"Rabat, Marruecos"}
-
-MACRO {amsterdam} {"Amsterdam, Holanda"}
-
-MACRO {rio} {"Río de Janeiro, Brasil"}
-
-MACRO {saopaulo} {"Sao Paulo, Brasil"}
-
-MACRO {tunez} {"Djerba Island, Túnez"}
-
-MACRO {stuttgart} {"Stuttgart, Alemania"}
-
-MACRO {barcelona} {"Barcelona, España"}
-
-MACRO {valencia} {"Valencia, España"}
-
-MACRO {sevilla} {"Sevilla, España"}
-
-MACRO {curitiba} {"Curitiba, Brasil"}
-
-MACRO {montreal} {"Montreal, Canadá"}
-
-MACRO {marrakech} {"Marrakech, Marruecos"}
-
-MACRO {seoul} {"Seúl, Corea"}
-
-MACRO {ischia} {"Ischia, Italia"}
-
-MACRO {copenhagen} {"Copenhague, Dinamarca"}
-
-MACRO {prague} {"Praga, República Checa"}
-
-%% Status
-
-MACRO {submitted} {"bajo revisión"}
-
-MACRO {appear} {"por aparecer"}
-
-MACRO {press} {"en prensa"}
-
-%% Supervision
-
-MACRO {ICI-UDEC} {"Ingeniería Civil Industrial, Universidad de Concepción"}
-
-MACRO {MII-UDEC} {"Magíster en Ingeniería Industrial, Universidad de Concepción"}
-
-MACRO {MCC-UDEC} {"Magíster en Ciencias de la Computación, Universidad de Concepción"}
-
-MACRO {MIINF-USACH} {"Magíster en Ingeniería Informática, Universidad de Santiago de Chile"} 
-
-MACRO {LCC}{"Licenciatura en Ciencia de la Computación, Universidad de Santiago de Chile"}
-
-%% Co-supervision
-
-MACRO {coAdvisorJO}{"co-guíada con José Oliveros"}
-
-MACRO {coAdvisorVP}{"co-guíada con Víctor Parada"}
-
-MACRO {coAdvisorJO-MR}{"co-guíada con José Oliveros y Manuel Rengifo"}
-
-MACRO {coAdvisorGL}{"co-guíada con Guillermo Latorre"}
-
-MACRO {coAdvisorJO-MR-SA}{"co-guíada con José Oliveros, Manuel Rengifo y Sebastián Astroza"} 
-
-MACRO {coAdvisorJCC}{"co-guíada con Juan Carlos Caro"}
-
-MACRO {coAdvisorRM}{"co-guíada con Rosa Medina"}
-
-MACRO {coAdvisorMP}{"co-guíada con Marcela Parada"}
-
-MACRO {coAdvisorSR}{"co-guíada con Sebastián Rodríguez"}
-
-MACRO {coAdvisorLV}{"co-guíada con Luis Vergara"}
-
-MACRO {coAdvisorLG}{"co-guíada con Lisdelys González"}
-
-%% B.Sc.
-
-MACRO {BSC1}{"Una metaheurística para resolver el problema de reasignación de máquinas de {G}oogle"}
-
-MACRO {BSC2}{"Una metaheurı́stica lagrangiana para el problema de la mochila multidimensional"}
-
-MACRO {BSC3}{"Una metaheurística para el problema de entrega en la última milla durante el brote de enfermedades infecciosas"}
-
-MACRO {BSC4}{"Una matheurística para la resolución del set union knapsack problem"}
-
-MACRO {BSC5}{"Una metaheurística para el problema de planificación de ruta más corta multipunto"}
-
-MACRO {BSC6}{"Una metaheurística para el problema de conjunto dominante con capacidad mínima"}
-
-MACRO {BSC7}{"Evaluación de logros e impactos de la implementación de plataforma CRM (Customer Relationship Management) de Salesforce en CMPC Pulp S.A"}
-
-MACRO {BSC8}{"Un algoritmo para resolver el problema del vendedor viajero con ventanas de tiempo para servicios postales"}
-
-MACRO {BSC9}{"Modelo de machine learning para evaluación del rendimiento de jugadores de fútbol"}
-
-MACRO {BSC10}{"Planificación diaria para la asignación de cargas de trabajo en plantas de madera en CMPC Maderas SpA"}
-
-MACRO {BSC11}{"Análisis aplicado a ligas de fútbol profesional para evaluar si la aversión a la pérdida se asocia a conductas poco éticas"}
-
-MACRO {BSC12}{"Planificación de cirugías electivas considerando afinidad y preferencias en el equipo quirúrgico"}
-
-MACRO {BSC13}{"Un algoritmo genético multioperador para el problema del vendedor viajero con tiempos de trabajo"}
-
-MACRO {BSC14}{"Un modelo y algoritmo para el problema flexible del vendedor viajero con múltiples drones"}
-
-MACRO {BSC15}{"Una metaheurística para resolver el polynomial robust knapsack problem"}
-
-MACRO {BSC16}{"Una metaheurística para el problema de clustering automático"}
-
-MACRO {BSC17}{"Estudio de la aversión a la pérdida y su influencia en la toma de decisiones poco éticas en ambientes competitivos"}
-
-MACRO {BSC18}{"Un modelo compacto de programación lineal entera mixta para el location-or-routing problem"}
-
-MACRO {BSC19}{"Un algoritmo generado automáticamente para el contextual multi-armed bandit problem"}
-
-MACRO {BSC20}{"Un algoritmo basado en machine learning para el problema polinomial robusto de la mochila"}
-
-MACRO {BSC21}{"Optimización del plan de producción en plantas de madera en CMPC Maderas SpA"}
-
-MACRO {BSC22}{"Modelo y resolución para el problema de migración de tarjetas sim de PedidosYa"}
-
-MACRO {BSC23}{"Metaheurı́stica multiobjetivo para support vector machines con feature selection"}
-
-MACRO {BSC24}{"Un algoritmo heurístico generado automáticamente para el variable size bin packing problem with time windows utilizando programación genética"}
-
-MACRO {BSC25}{"Un algoritmo basado en machine learning para el problema de la mochila multidimensional"}
-
-MACRO {BSC26}{"Optimización de la planificación táctica de la producción en CMPC Maderas"}
-
-MACRO {BSC27}{"Brecha salarial de género en Chile: Regresión lineal versus regresión simbólica"}
-
-MACRO {BSC28}{"Valor estadístico de la vida: Regresión lineal versus regresión simbólica"}
-
-MACRO {BSC29}{"Edad de jubilación en Chile: Regresión lineal versus regresión simbólica"}
-
-MACRO {BSC30}{"Optimización del flujo de rollizos para la mejora en la homogeneidad de la astilla en la planta de celulosa Arauco, Complejo Horcones"}
-
-MACRO {BSC31}{"Una metaheurística para el problema del vendedor viajero consistente"}
-
-MACRO {BSC32}{"Diseño e implementación de herramientas analíticas y de inteligencia artificial para la gestión eficiente y la mejora de procesos del área de abastecimiento de Nutrisco S.A."}
-
-MACRO {BSC33}{"Gestión operativa de una red logística multipunto de suministro de agua desalinizada con apoyo de energía solar fotovoltaica bajo el enfoque Demand-Side Management en el Valle de Copiapó, Región de Atacama"}
-
-MACRO {BSC34}{"Un sistema de asistencia inteligente para el Customer Support Center de IKEA Latinoamérica"}
-
-MACRO {BSC35}{"Modelos de machine learning aplicados al proceso foto-Fenton asistido por UVA-LED"}
-
-MACRO {BSC36}{"Modelo de gestión basado en optimización para la operación de una red multifuente de suministro de agua desalinizada bajo el enfoque Demand-Side Management"}
-
-%% M.Sc.
-
-MACRO {MSC1}{"Una metaheurística para el problema del vendedor viajero doble con restricciones de cargas parciales, el último en entrar es el primero en salir"}
-
-MACRO {MSC2}{"Programando cirugı́as electivas para un hospital público de {C}hile con afinidad en equipos quirúrgicos y capacidad de unidades {UCI}"}
-
-MACRO {MSC3}{"Generación automática de algoritmos para el problema del vendedor viajero con tiempo de servicio en los nodos"}
-
-MACRO {MSC4}{"Una matheurística para el problema del vendedor viajero con múltiples drones"}
-
-MACRO {MSC5}{"Un enfoque exacto para el problema del vendedor viajero con tiempos de trabajo"}
-
-MACRO {MSC6}{"Generación automática de una metaheurística para el problema de asignación de cirugías electivas considerando afinidad y preferencias en el equipo quirúrgico"}
-
-MACRO {MSC7}{"Modelos y algoritmos para el moving firefighter problem"}
-
-MACRO {MSC8}{"Una optimización integrada de la producción de madera aserrada y el mantenimiento de los equipos críticos"}
-
-MACRO {MSC9}{"Multiobjective metaheuristics for the support vector machine with feature selection"}
-
-%% Journals
-
-MACRO {itor} {"\myurls{https://onlinelibrary.wiley.com/journal/14753995}{International Transactions in Operational Research}"}
-MACRO {ejor} {"\myurls{https://www.journals.elsevier.com/european-journal-of-operational-research}{European Journal of Operational Research}"}
-MACRO {asc} {"\myurls{https://www.journals.elsevier.com/applied-soft-computing/}{Applied Soft Computing}"}
-MACRO {cor} {"\myurls{https://www.sciencedirect.com/journal/computers-and-operations-research}{Computers \& Operations Research}"}
-MACRO {eswa} {"\myurls{https://www.sciencedirect.com/journal/expert-systems-with-applications}{Expert Systems with Applications}"}
-MACRO {ins} {"\myurls{https://www.sciencedirect.com/journal/information-sciences}{Information Sciences}"}
-MACRO {mine} {"\myurls{https://www.mdpi.com/journal/minerals}{Minerals}"}
-MACRO {psyc} {"\myurls{https://journals.sagepub.com/home/PSS}{Psychological Science}"}
-MACRO {hcms} {"\myurls{https://link.springer.com/journal/10729}{Health Care Management Science}"}
-MACRO {pse} {"\myurls{https://www.sciencedirect.com/journal/psychology-of-sport-and-exercise}{Psychology of Sport \& Exercise}"}
-MACRO {esmq} {"\myurls{https://www.tandfonline.com/journals/resm20}{European Sport Management Quarterly}"}
-MACRO {eaai} {"\myurls{https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence}{Engineering Applications of Artificial Intelligence}"}
-MACRO {kbs} {"\myurls{https://www.sciencedirect.com/journal/knowledge-based-systems}{Knowledge-Based Systems}"}
-MACRO {access} {"\myurls{https://ieeeaccess.ieee.org}{IEEE Access}"}
-MACRO {fsmj} {"\myurls{https://link.springer.com/journal/10696}{Flexible Services and Manufacturing Journal}"}
-MACRO {anor} {"\myurls{https://link.springer.com/journal/10479}{Annals of Operations Research}"}
-MACRO {orij} {"\myurls{https://link.springer.com/journal/12351}{Operational Research}"}
-MACRO {ijpr} {"\myurls{https://www.tandfonline.com/journals/tprs20}{International Journal of Production Research}"}
+%%IDIOMA%%
 
 FUNCTION {bibinfo.check}
 { swap$
@@ -578,6 +284,35 @@ INTEGERS { nameptr namesleft numnames }
 
 STRINGS  { bibinfo}
 
+ % Apellido del dueño del CV, tal como aparece en el campo author de los .bib.
+ % Su nombre y el año de sus publicaciones se escriben en negrita.
+FUNCTION {cv.owner}
+{ "Contreras-Bolton" }
+
+FUNCTION {bold}
+{ "{\bf " swap$ * "}" * }
+
+INTEGERS { mine.flag mine.ptr mine.n }
+
+ % is.mine: deja #1 en la pila si cv.owner es uno de los autores
+FUNCTION {is.mine}
+{ #0 'mine.flag :=
+  author empty$ 'skip$
+    { author num.names$ 'mine.n :=
+      #1 'mine.ptr :=
+      { mine.ptr mine.n > not }
+      { author mine.ptr "{ll}" format.name$ cv.owner =
+          { #1 'mine.flag := }
+          'skip$
+        if$
+        mine.ptr #1 + 'mine.ptr :=
+      }
+      while$
+    }
+  if$
+  mine.flag
+}
+
 FUNCTION {format.names}
 { 'bibinfo :=
   duplicate$ empty$ 'skip$ {
@@ -591,6 +326,10 @@ FUNCTION {format.names}
       "{ff~}{vv~}{ll}{, jj}"
       format.name$
       bibinfo bibinfo.check
+      s nameptr "{ll}" format.name$ cv.owner =
+        'bold
+        'skip$
+      if$
       't :=
       nameptr #1 >
         {
@@ -655,13 +394,12 @@ FUNCTION {format.isbn}
   if$
 }
 
-FUNCTION {format.issn}
-{ %issn bibinfo.check
-  issn empty$
+FUNCTION {format.wos}
+{ wos empty$
   { "" }
     {
       %%new.block
-      "\myurls{https://www.webofscience.com/wos/author/record/706245/}{Indexada en WoS, " issn escape.url.characters  * "}" *
+      "\myurls{https://www.webofscience.com/wos/author/record/706245/}{" bbl.indexed * ", " * wos escape.url.characters  * "}" *
     }
   if$
 }
@@ -743,7 +481,12 @@ FUNCTION {format.date}
 {
   month "month" bibinfo.check
   duplicate$ empty$
-  year  "year"  bibinfo.check duplicate$ empty$
+  year  "year"  bibinfo.check
+  is.mine
+    { duplicate$ empty$ 'skip$ 'bold if$ }
+    'skip$
+  if$
+  duplicate$ empty$
     { swap$ 'skip$
         { "there's a month but no year in " cite$ * warning$ }
       if$
@@ -1120,7 +863,7 @@ FUNCTION {article}
   new.block
   format.note output
   new.block
-  format.issn output
+  format.wos output
   fin.entry
 }
 
@@ -1261,7 +1004,7 @@ FUNCTION {inproceedings}
       if$
       format.date "year" output.check
       format.isbn output
-      %format.issn output
+      %%format.wos output
     }
     { format.incoll.inproc.crossref output.nonnull
       format.pages output
@@ -1394,7 +1137,7 @@ FUNCTION {proceedings}
   if$
       format.date "year" output.check
   format.isbn output
-  %format.issn output
+  %%format.wos output
   format.doi output
   new.block
   format.note output

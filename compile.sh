@@ -13,6 +13,9 @@
 # .aux de multibib (Revista.aux, Master.aux, ...) no llevan el nombre del documento
 # y chocarían entre sí. Así se pueden compilar en paralelo sin ensuciar esta carpeta.
 # Los PDF finales se copian aquí; los registros quedan en build/<documento>/.
+#
+# Los estilos english.bst y spanish.bst se generan en build/bst/ a partir de
+# bst/cv.bst.in (común) y bst/<idioma>.lang (textos traducidos). Edita esos archivos.
 
 cd "$(dirname "$0")" || exit 1
 SRC=$(pwd)
@@ -30,6 +33,15 @@ declare -A BIBS=( [cv_en]=$PUBS [shortCV_en]="" [cv_es]=$PUBS
                   [tesis_en]=$TESIS [tesis_es]=$TESIS )
 ALL="cv_en shortCV_en cv_es pub_en pub_es tesis_en tesis_es"
 
+# gen_bst: arma build/bst/<idioma>.bst reemplazando la línea %%IDIOMA%% de la plantilla
+gen_bst() {
+    local lang
+    mkdir -p "$BUILD/bst"
+    for lang in english spanish; do
+        sed -e "/^%%IDIOMA%%$/{r bst/$lang.lang" -e 'd}' bst/cv.bst.in > "$BUILD/bst/$lang.bst"
+    done
+}
+
 # lualatex <documento>: compila en build/<documento>/ y devuelve error si LaTeX falla.
 # Se ejecuta dentro de esa carpeta (y no con -output-directory) porque, ante un error
 # fatal, LuaTeX con -output-directory borra el PDF anterior de esta carpeta.
@@ -46,7 +58,7 @@ build() {
     for b in ${BIBS[$job]}; do
         # solo si la bibliografía se imprime (el .aux contiene \bibdata)
         grep -q '\\bibdata' "$dir/$b.aux" 2>/dev/null || continue
-        ( cd "$dir" && BIBINPUTS="$SRC:" BSTINPUTS="$SRC:" bibtex "$b" > "$b.bibtex.log" 2>&1 )
+        ( cd "$dir" && BIBINPUTS="$SRC:" BSTINPUTS="$BUILD/bst:$SRC:" bibtex "$b" > "$b.bibtex.log" 2>&1 )
     done
     for pass in 1 2 3; do
         run_latex "$job" || { fail "$job" "LaTeX"; return 1; }
@@ -80,6 +92,7 @@ done
 
 # --- compilación ---
 start=$SECONDS
+gen_bst
 status=0
 if [[ $PARALLEL -eq 1 ]]; then
     pids=()

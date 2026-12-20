@@ -1,0 +1,302 @@
+ %% Textos propios de cada idioma: compile.sh los inserta en bst/cv.bst.in
+ % Here are the language-specific definitions for explicit words.
+ % Each function has a name bbl.xxx where xxx is the English word.
+ %-------------------------------------------------------------------
+ % Begin module:
+ % \ProvidesFile{spanish.mbs}[2003/11/06 4.2 (PWD/TB)]
+
+ % The language selected here is SPANISH
+FUNCTION {bbl.and}
+{ "and"}
+
+FUNCTION {bbl.etal}
+{ "et~al." }
+
+FUNCTION {bbl.editors}
+{ "editors" }
+
+FUNCTION {bbl.editor}
+{ "editor" }
+
+FUNCTION {bbl.edby}
+{ "editado por" }
+
+FUNCTION {bbl.edition}
+{ "edition" }
+
+FUNCTION {bbl.volume}
+{ "volume" }
+
+FUNCTION {bbl.of}
+{ "of" }
+
+FUNCTION {bbl.number}
+{ "number" }
+
+FUNCTION {bbl.nr}
+{ "n\raise1ex\hbox{\underbar{\scriptsize o}}" }
+
+FUNCTION {bbl.in}
+{ "in" }
+
+FUNCTION {bbl.pages}
+{ "pages" }
+
+FUNCTION {bbl.page}
+{ "page" }
+
+FUNCTION {bbl.chapter}
+{ "chapter" }
+
+FUNCTION {bbl.techrep}
+{ "Informe T\'ecnico" }
+
+FUNCTION {bbl.mthesis}
+{ "M.Sc." }
+
+FUNCTION {bbl.phdthesis}
+{ "Ph.D. Thesis" }
+
+%% Months
+
+MACRO {jan} {"January"}
+
+MACRO {feb} {"February"}
+
+MACRO {mar} {"March"}
+
+MACRO {apr} {"April"}
+
+MACRO {may} {"May"}
+
+MACRO {jun} {"June"}
+
+MACRO {jul} {"July"}
+
+MACRO {aug} {"August"}
+
+MACRO {sep} {"September"}
+
+MACRO {oct} {"October"}
+
+MACRO {nov} {"November"}
+
+MACRO {dec} {"December"}
+
+%% Indexing
+
+MACRO {scopus} {"\myurls{https://www.scopus.com/authid/detail.uri?authorId=55097104500}{Indexed in Scopus}"}
+
+MACRO {isi} {"\myurls{https://www.webofscience.com/wos/author/record/706245}{Indexed in WoS}"}
+
+MACRO {esci} {"\myurls{https://www.webofscience.com/wos/author/record/706245}{Indexed in WoS-ESCI}"}
+
+MACRO {scielo} {"\myurls{https://search.scielo.org/?q=\%28au\%3A\%28\%22contreras-bolton\%22\%29\%29&lang=en}{Indexed in SciELO}"}
+
+%% Places
+
+MACRO {roma} {"Rome, Italy"}
+
+MACRO {trieste} {"Trieste, Italy"}
+
+MACRO {sorrento} {"Sorrento, Italy"}
+
+MACRO {sardinia} {"Sardinia, Italy"}
+
+MACRO {bangkok} {"Bangkok, Thailand"}
+
+MACRO {bologna} {"Bologna, Italy"}
+
+MACRO {rabat} {"Rabat, Morocco"}
+
+MACRO {amsterdam} {"Amsterdam, Netherlands"}
+
+MACRO {rio} {"Río de Janeiro, Brazil"}
+
+MACRO {saopaulo} {"Sao Paulo, Brazil"}
+
+MACRO {tunez} {"Djerba Island, Tunisia"}
+
+MACRO {stuttgart} {"Stuttgart, Germany"}
+
+MACRO {barcelona} {"Barcelona, Spain"}
+
+MACRO {valencia} {"Valencia, Spain"}
+
+MACRO {sevilla} {"Seville, Spain"}
+
+MACRO {curitiba} {"Curitiba, Brazil"}
+
+MACRO {montreal} {"Montreal, Canada"}
+
+MACRO {seoul} {"Seoul, Korea"}
+
+MACRO {marrakech} {"Marrakech, Morocco"}
+
+MACRO {ischia} {"Ischia, Italy"}
+
+MACRO {copenhagen} {"Copenhagen, Denmark"}
+
+MACRO {prague} {"Prague, Czech Republic"}
+
+%% Status
+
+MACRO {submitted} {"Under revision"}
+
+MACRO {appear} {"to appear"}
+
+MACRO {press} {"in press"}
+
+%% Supervision
+
+MACRO {ICI-UDEC} {"Industrial Engineering, Universidad de Concepción"}
+
+MACRO {MII-UDEC} {"M.Sc. in Industrial Engineering, Universidad de Concepción"}
+
+MACRO {MCC-UDEC} {"M.Sc. in Computer Science, Universidad de Concepción"}
+
+MACRO {MIINF-USACH} {"M.Sc. in Computer Science Engineering, Universidad de Santiago de Chile"} 
+
+MACRO {LCC}{"B.Sc. in Computer Science, Universidad de Santiago de Chile"}
+
+%% Co-supervision
+
+MACRO {coAdvisorJO}{"co-supervised with José Oliveros"}
+
+MACRO {coAdvisorVP}{"co-supervised with Víctor Parada"}
+
+MACRO {coAdvisorJO-MR}{"co-supervised with José Oliveros and Manuel Rengifo"} 
+
+MACRO {coAdvisorGL}{"co-supervised with Guillermo Latorre"}
+
+MACRO {coAdvisorJO-MR-SA}{"co-supervised with José Oliveros, Manuel Rengifo, and Sebastián Astroza"} 
+
+MACRO {coAdvisorJCC}{"co-supervised with Juan Carlos Caro"}
+
+MACRO {coAdvisorRM}{"co-supervised with Rosa Medina"}
+
+MACRO {coAdvisorMP}{"co-supervised with Marcela Parada"}
+
+MACRO {coAdvisorSR}{"co-supervised with Sebastián Rodríguez"}
+
+MACRO {coAdvisorLV}{"co-supervised with Luis Vergara"}
+
+MACRO {coAdvisorLG}{"co-supervised with Lisdelys González"}
+
+%% B.Sc.
+
+MACRO {BSC1}{"A metaheuristic for solving the {G}oogle machine reassignment problem"}
+
+MACRO {BSC2}{"A lagrangian matheuristic for the multidimensional knapsack problem"}
+
+MACRO {BSC3}{"A metaheuristic for the last‐mile delivery problem during major infectious disease outbreak"}
+
+MACRO {BSC4}{"A matheuristic for solving the set union knapsack problem"}
+
+MACRO {BSC5}{"A metaheuristic for the multi-point shortest path planning"}
+
+MACRO {BSC6}{"A metaheuristic for the minimum capacitated dominating set problem"}
+
+MACRO {BSC7}{"Evaluation of achievements and impacts of implementing the Salesforce CRM (Customer Relationship Management) platform in CMPC Pulp S.A."}
+
+MACRO {BSC8}{"An algorithm to solve the traveling salesman problem with time windows in postal services"}
+
+MACRO {BSC9}{"Machine learning model to evaluate the performance of football players"}
+
+MACRO {BSC10}{"Daily scheduling for the assignment of loads of work in wood plants at CMPC Maderas SpA"}
+
+MACRO {BSC11}{"Analysis applied to professional football leagues to assess whether loss aversion is associated with unethical behavior"}
+
+MACRO {BSC12}{"Elective surgery programming considering affinity and preferences in the surgical team"}
+
+MACRO {BSC13}{"A multioperator genetic algorithm for the traveling salesman problem with job-times"}
+
+MACRO {BSC14}{"A model and algorithm for the flexible traveling salesman problem with multiple drones"}
+
+MACRO {BSC15}{"A metaheuristic to solve the polynomial robust knapsack problem"}
+
+MACRO {BSC16}{"A metaheuristic for the automatic clustering problem"}
+
+MACRO {BSC17}{"Study of loss aversion and its influence on unethical decision-making in competitive environments"}
+
+MACRO {BSC18}{"A compact mixed-integer linear programming model for the location-or-routing problem"}
+
+MACRO {BSC19}{"An automatically generated algorithm for the contextual multi-armed bandit problem"}
+
+MACRO {BSC20}{"A machine learning-based algorithm for the polynomial robust knapsack problem"}
+
+MACRO {BSC21}{"Optimization of the production plan in wood plants at CMPC Maderas SpA"}
+
+MACRO {BSC22}{"Model and resolution for the sim card migration problem in PedidosYa"}
+
+MACRO {BSC23}{"Multi-objective metaheuristic for support vector machines with feature selection"}
+
+MACRO {BSC24}{"An automatically generated heuristic algorithm for the variable size bin packing problem with time windows using genetic programming"}
+
+MACRO {BSC25}{"A machine learning-based algorithm for the multidimensional knapsack problem"}
+
+MACRO {BSC26}{"Optimization of tactical production planning at CMPC Maderas"}
+
+MACRO {BSC27}{"Gender wage gap in Chile: Linear regression versus symbolic regression"}
+
+MACRO {BSC28}{"Value of a statistical life: Linear regression versus symbolic regression"}
+
+MACRO {BSC29}{"Retirement age in Chile: Linear regression versus symbolic regression"}
+
+MACRO {BSC30}{"Optimization of log flow to improve chip homogeneity at the Arauco pulp mill, complejo Horcones"}
+
+MACRO {BSC31}{"A metaheuristic for the consistent traveling salesman problem"}
+
+MACRO {BSC32}{"Design and implementation of analytical and artificial intelligence tools for efficient management and process improvement within Nutrisco S.A.'s procurement department"}
+
+MACRO {BSC33}{"Operational management of a multi-point desalinated water supply logistics network supported by solar photovoltaics, using a demand-side management approach in the Copiapó Valley, Atacama Region."}
+
+MACRO {BSC34}{"An intelligent assistance system for the IKEA Latin America Customer Support Center"}
+
+MACRO {BSC35}{"Machine learning models applied to the UVA-LED-assisted photo-Fenton process"}
+
+MACRO {BSC36}{"Optimization-based management model for the operation of a multi-source desalinated water supply network using a demand-side management approach"}
+
+%% M.Sc.
+
+MACRO {MSC1}{"A metaheuristic for the double traveling salesman problem with partial last-in-first-out loading constraints"}
+
+MACRO {MSC2}{"Elective surgery programming at a public hospital in {C}hile considering the affinity of surgical team and limited {ICU} capacity"}
+
+MACRO {MSC3}{"Automatic generation of algorithms for the traveling salesman problem with time-dependent service times"}
+
+MACRO {MSC4}{"A matheuristic for the traveling salesman problem with multiple drones"}
+
+MACRO {MSC5}{"An exact approach for the traveling salesman problem with job-times"}
+
+MACRO {MSC6}{"Automatic generation of a metaheuristic for the elective surgery scheduling problem considering affinity and preferences in the surgical team"}
+
+MACRO {MSC7}{"Models and algorithms for the moving firefighter problem"}
+
+MACRO {MSC8}{"An integrated optimization of sawmill production and critical equipment maintenance"}
+
+MACRO {MSC9}{"Multiobjective metaheuristics for the support vector machine with feature selection"}
+
+%% Journals
+
+MACRO {itor} {"\myurls{https://onlinelibrary.wiley.com/journal/14753995}{International Transactions in Operational Research}"}
+MACRO {ejor} {"\myurls{https://www.journals.elsevier.com/european-journal-of-operational-research}{European Journal of Operational Research}"}
+MACRO {asc} {"\myurls{https://www.journals.elsevier.com/applied-soft-computing}{Applied Soft Computing}"}
+MACRO {cor} {"\myurls{https://www.sciencedirect.com/journal/computers-and-operations-research}{Computers \& Operations Research}"}
+MACRO {eswa} {"\myurls{https://www.sciencedirect.com/journal/expert-systems-with-applications}{Expert Systems with Applications}"}
+MACRO {ins} {"\myurls{https://www.sciencedirect.com/journal/information-sciences}{Information Sciences}"}
+MACRO {mine} {"\myurls{https://www.mdpi.com/journal/minerals}{Minerals}"}
+MACRO {psyc} {"\myurls{https://journals.sagepub.com/home/PSS}{Psychological Science}"}
+MACRO {hcms} {"\myurls{https://link.springer.com/journal/10729}{Health Care Management Science}"}
+MACRO {pse} {"\myurls{https://www.sciencedirect.com/journal/psychology-of-sport-and-exercise}{Psychology of Sport \& Exercise}"}
+MACRO {esmq} {"\myurls{https://www.tandfonline.com/journals/resm20}{European Sport Management Quarterly}"}
+MACRO {eaai} {"\myurls{https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence}{Engineering Applications of Artificial Intelligence}"}
+MACRO {kbs} {"\myurls{https://www.sciencedirect.com/journal/knowledge-based-systems}{Knowledge-Based Systems}"}
+MACRO {access} {"\myurls{https://ieeeaccess.ieee.org}{IEEE Access}"}
+MACRO {fsmj} {"\myurls{https://link.springer.com/journal/10696}{Flexible Services and Manufacturing Journal}"}
+MACRO {anor} {"\myurls{https://link.springer.com/journal/10479}{Annals of Operations Research}"}
+MACRO {orij} {"\myurls{https://link.springer.com/journal/12351}{Operational Research}"}
+MACRO {ijpr} {"\myurls{https://www.tandfonline.com/journals/tprs20}{International Journal of Production Research}"}
+
+FUNCTION {bbl.indexed}
+{ "Indexed in WoS" }
