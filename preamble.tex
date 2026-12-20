@@ -37,6 +37,7 @@
 
 % El último idioma de la lista es el principal (separación en sílabas, etc.)
 \usepackage{microtype}
+\microtypesetup{verbose=silent}  % sin los avisos "Unknown slot" de las fuentes TU
 \iftoggle{es}{\usepackage[english, spanish]{babel}}{\usepackage[spanish, english]{babel}}
 
 \usepackage[numbers]{natbib}
@@ -77,7 +78,7 @@
 % después de cargar este archivo; moderncv recalcula las medidas al iniciar el documento)
 \setlength{\hintscolumnwidth}{3.1cm}
 \usepackage[scale=0.8]{geometry}
-\usepackage{gensymb}       % \degree, usado en títulos de los .bib
+\newcommand{\degree}{\ensuremath{^\circ}}  % usado en títulos de los .bib (igual que gensymb)
 \usepackage{footmisc}
 \usepackage{academicons}
 \usepackage{ifthen}
@@ -85,7 +86,7 @@
 \usepackage{needspace}  % \needspace: mantiene un título junto a lo que sigue
 % fontawesome5 ya lo carga moderncv (no cargar fontawesome v4: son incompatibles)
 
-% Comandos antiguos de fuente ({\bf ...}), aún usados en los .bib
+% Comandos antiguos de fuente ({\bf ...}), usados por el estilo bibliográfico
 \makeatletter
 \DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
 \DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf}
@@ -96,6 +97,20 @@
 \DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
 \DeclareRobustCommand*\cal{\@fontswitch\relax\mathcal}
 \DeclareRobustCommand*\mit{\@fontswitch\relax\mathnormal}
+
+% Pie de página de moderncv:
+% - deja a propósito una línea en blanco sobre la dirección, por eso fancyhdr
+%   avisa "\footskip is too small"; se desactiva el aviso (el pie no se mueve).
+% - mide el número de página con "1/N", así que desde la página 10 ("10/N") se
+%   sale del margen. Se mide con "N/N" y se alinea a la derecha.
+\f@nch@checkfalse
+\AtEndPreamble{\AtBeginDocument{%
+  \@ifundefined{r@lastpage}{}{%
+    \ifthenelse{\pageref{lastpage}>1}{%
+      \settowidth{\pagenumberwidth}{\color{color2}\pagenumberfont\strut\pageref{lastpage}/\pageref{lastpage}}%
+      \fancypagestyle{plain}{%
+        \fancyfoot[r]{\parbox[b]{\pagenumberwidth}{\raggedleft\color{color2}\pagenumberfont\strut\thepage/\protect\NoHyper\pageref{lastpage}\protect\endNoHyper}}}%
+      \pagestyle{plain}}{}}}}
 \makeatother
 
 % ----------------------------------------------------------------------------------

@@ -21,7 +21,7 @@ corta.
 - TeX Live con LuaLaTeX y BibTeX (probado con TeX Live 2025).
 - Paquetes: moderncv (estilo `casual`), babel (español e inglés), natbib,
   multibib, etaremune, academicons, fontawesome5 (lo carga moderncv),
-  booktabs, needspace, microtype, geometry, gensymb, footmisc, etoolbox, xstring.
+  booktabs, needspace, microtype, geometry, footmisc, etoolbox, xstring.
 - Bash, para `compile.sh` y `git.sh`.
 
 ## Compilar
