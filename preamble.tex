@@ -17,15 +17,31 @@
 % ----------------------------------------------------------------------------------
 % Estilo y paquetes
 % ----------------------------------------------------------------------------------
-\moderncvtheme{casual}     % opcional: 'blue' (por defecto), 'orange', 'red', 'green', 'grey', 'roman'
+\moderncvcolor{blue}       % colores: blue, orange, green, red, purple, grey, black, burgundy, cerulean
+\moderncvstyle{casual}     % estilos: casual, classic, banking, oldstyle, fancy (después del color)
+\usepackage{etoolbox}
+\usepackage{xstring}
+
+% ----------------------------------------------------------------------------------
+% Idioma (es) y versión corta (short), según el jobname. Va antes de babel,
+% porque el idioma principal del documento depende del toggle es.
+% ----------------------------------------------------------------------------------
+\newtoggle{es}
+% \tr{texto en español}{text in English}: elige según el idioma del documento
+\newcommand{\tr}[2]{\iftoggle{es}{#1}{#2}}
+\newtoggle{short}
+\newcommand{\short}[2]{\iftoggle{short}{#1}{#2}}
+
+\IfEndWith{\jobname}{\detokenize{_es}}{\toggletrue{es}}{\togglefalse{es}}
+\IfBeginWith{\jobname}{\detokenize{shortCV}}{\toggletrue{short}}{\togglefalse{short}}
+
+% El último idioma de la lista es el principal (separación en sílabas, etc.)
 \usepackage{microtype}
-\usepackage[english, spanish]{babel}
-\usepackage{datetime}
+\iftoggle{es}{\usepackage[english, spanish]{babel}}{\usepackage[spanish, english]{babel}}
+
 \usepackage[numbers]{natbib}
 \usepackage[resetlabels]{multibib}
 \usepackage{etaremune}
-\usepackage{etoolbox}
-\usepackage{xstring}
 
 % Numeración inversa de la bibliografía
 \makeatletter
@@ -58,7 +74,7 @@
 \makeatother
 
 % Márgenes y columna de fechas (un documento puede cambiar \hintscolumnwidth
-% después de cargar este archivo, seguido de \recomputelengths)
+% después de cargar este archivo; moderncv recalcula las medidas al iniciar el documento)
 \setlength{\hintscolumnwidth}{3.1cm}
 \usepackage[scale=0.8]{geometry}
 \usepackage{gensymb}       % \degree, usado en títulos de los .bib
@@ -66,7 +82,6 @@
 \usepackage{academicons}
 \usepackage{ifthen}
 % fontawesome5 ya lo carga moderncv (no cargar fontawesome v4: son incompatibles)
-\recomputelengths
 
 % Comandos antiguos de fuente ({\bf ...}), aún usados en los .bib
 \makeatletter
@@ -106,26 +121,16 @@
 \newcommand{\urlLinkedin}{https://www.linkedin.com/in/carloscontrerasbolton/}
 \newcommand{\urlGithub}{https://github.com/contrerasbolton}
 
-\firstname{Carlos}
-\familyname{Contreras Bolton}
+\name{Carlos}{Contreras Bolton}
 \address{\AddressOfficial}{}
 \email{\correo}
 
 % ----------------------------------------------------------------------------------
-% Idioma (es) y versión corta (short), según el jobname
+% Meses (con espacio no separable) y fecha de compilación "mes año" (\monthyear)
 % ----------------------------------------------------------------------------------
-\newtoggle{es}
-% \tr{texto en español}{text in English}: elige según el idioma del documento
-\newcommand{\tr}[2]{\iftoggle{es}{#1}{#2}}
-\newtoggle{short}
-\newcommand{\short}[2]{\iftoggle{short}{#1}{#2}}
-
-\IfEndWith{\jobname}{\detokenize{_es}}{\toggletrue{es}}{\togglefalse{es}}
-\IfBeginWith{\jobname}{\detokenize{shortCV}}{\toggletrue{short}}{\togglefalse{short}}
-
-% Meses (con espacio no separable) y fecha "mes año"
 \tr{
-  \newdateformat{monthyeardate}{\monthname[\THEMONTH] de \THEYEAR}
+  \newcommand{\monthyear}{\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or
+    agosto\or septiembre\or octubre\or noviembre\or diciembre\fi\ de \the\year}
   \newcommand{\jan}{enero~}      \newcommand{\feb}{febrero~}
   \newcommand{\mar}{marzo~}      \newcommand{\apr}{abril~}
   \newcommand{\may}{mayo~}       \newcommand{\jun}{junio~}
@@ -133,7 +138,8 @@
   \newcommand{\sep}{septiembre~} \newcommand{\oct}{octubre~}
   \newcommand{\nov}{noviembre~}  \newcommand{\dec}{diciembre~}
 }{
-  \newdateformat{monthyeardate}{\monthname[\THEMONTH] \THEYEAR}
+  \newcommand{\monthyear}{\ifcase\month\or January\or February\or March\or April\or May\or June\or July\or
+    August\or September\or October\or November\or December\fi\ \the\year}
   \newcommand{\jan}{January~}    \newcommand{\feb}{February~}
   \newcommand{\mar}{March~}      \newcommand{\apr}{April~}
   \newcommand{\may}{May~}        \newcommand{\jun}{June~}

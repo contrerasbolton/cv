@@ -29,15 +29,17 @@ Departamento de Ingeniería Industrial\\
 Universidad de Concepción\\
 \AddressOfficial
 
+% separación entre íconos: 5 espacios, igual en ambos idiomas
+\newcommand{\iconsep}{\ \ \ \ \ }
 {
 \section{
-  \myurls{\urlScholar}{\aiGoogleScholar} ~~~~
-  \myurls{\urlScopus}{\aiScopusSquare} ~~~~
-  \myurls{\urlClarivate}{\aiClarivate} ~~~~
-  \myurls{\urlResearchGate}{\aiResearchGate} ~~~~
-  \myurls{\urlOrcid}{\aiOrcid} ~~~~
-  \myurls{\urlDblp}{\aidblp} ~~~~
-  \myurls{\urlLinkedin}{\faLinkedin} ~~~~
+  \myurls{\urlScholar}{\aiGoogleScholar}\iconsep
+  \myurls{\urlScopus}{\aiScopusSquare}\iconsep
+  \myurls{\urlClarivate}{\aiClarivate}\iconsep
+  \myurls{\urlResearchGate}{\aiResearchGate}\iconsep
+  \myurls{\urlOrcid}{\aiOrcid}\iconsep
+  \myurls{\urlDblp}{\aidblp}\iconsep
+  \myurls{\urlLinkedin}{\faLinkedin}\iconsep
   \myurls{\urlGithub}{\faGithub}
   }
   \faHome~\myurl{\urlHome}\\
@@ -45,8 +47,7 @@ Universidad de Concepción\\
   \faPhone~\telefono
 }
 
-\tr{\selectlanguage{spanish}}{\selectlanguage{english}}
-\footnotetext[1]{\tr{Última actualización en}{Last updated on} \monthyeardate\today}
+\footnotetext[1]{\tr{Última actualización en}{Last updated on} \monthyear}
 
 % ----------------------------------------------------------------------------------
 \section{\tr{Posición actual}{Current position}}
