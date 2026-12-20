@@ -147,3 +147,43 @@
   \newcommand{\sep}{September~}  \newcommand{\oct}{October~}
   \newcommand{\nov}{November~}   \newcommand{\dec}{December~}
 }
+
+% ----------------------------------------------------------------------------------
+% Actividades de revisión (datos en reviews.tex)
+%   \review{categoría}{n.º de revisiones}{url}{nombre}   registra una revista, conferencia, etc.
+%   \reviewtotal{categoría}                               suma de revisiones de la categoría
+%   \reviewlist{categoría}{y/and}                         "A (13), B (12), ... y Z (1)."
+% La lista se ordena de mayor a menor (en empates, en el orden en que se registraron)
+% y omite las entradas con 0 revisiones.
+% ----------------------------------------------------------------------------------
+\ExplSyntaxOn
+\seq_new:N \l__cv_review_items_seq
+\seq_new:N \l__cv_review_text_seq
+\NewDocumentCommand \review { m m m m }
+  {
+    \int_if_exist:cF { g__cv_review_#1_int }
+      {
+        \int_new:c { g__cv_review_#1_int }
+        \seq_new:c { g__cv_review_#1_seq }
+      }
+    \int_compare:nNnT {#2} > { 0 }
+      {
+        \int_gadd:cn { g__cv_review_#1_int } {#2}
+        \seq_gput_right:cn { g__cv_review_#1_seq } { {#2} { \myurls{#3}{#4} } }
+      }
+  }
+\NewExpandableDocumentCommand \reviewtotal { m }
+  { \int_if_exist:cTF { g__cv_review_#1_int } { \int_use:c { g__cv_review_#1_int } } { 0 } }
+\cs_new:Npn \__cv_review_item:nn #1#2 { #2 ~ (#1) }
+\NewDocumentCommand \reviewlist { m m }
+  {
+    \seq_set_eq:Nc \l__cv_review_items_seq { g__cv_review_#1_seq }
+    \seq_sort:Nn \l__cv_review_items_seq
+      {
+        \int_compare:nNnTF { \use_i:nn ##1 } < { \use_i:nn ##2 }
+          { \sort_return_swapped: } { \sort_return_same: }
+      }
+    \seq_set_map:NNn \l__cv_review_text_seq \l__cv_review_items_seq { \__cv_review_item:nn ##1 }
+    \seq_use:Nnnn \l__cv_review_text_seq { ~#2~ } { ,~ } { ~#2~ } .
+  }
+\ExplSyntaxOff
