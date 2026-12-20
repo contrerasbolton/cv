@@ -127,6 +127,15 @@
 \address{\AddressOfficial}{}
 \email{\correo}
 
+% \pdfmeta{título}: propiedades del PDF (autor, título) en documentos donde \name
+% no lleva el nombre real, como publicaciones.tex y tesis.tex. Se aplica al
+% comienzo del documento, después de que moderncv configure hyperref.
+\newcommand{\pdfmeta}[1]{\AtBeginDocument{\hypersetup{
+    pdfauthor   = {Carlos Contreras Bolton},
+    pdftitle    = {Carlos Contreras Bolton -- #1},
+    pdfsubject  = {#1},
+    pdfkeywords = {Carlos Contreras Bolton, #1}}}}
+
 % ----------------------------------------------------------------------------------
 % Meses (con espacio no separable) y fecha de compilación "mes año" (\monthyear)
 % ----------------------------------------------------------------------------------
