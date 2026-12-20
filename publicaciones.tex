@@ -10,7 +10,7 @@
 % moderncv themes
 \moderncvtheme{casual}                 % optional argument are 'blue' (default), 'orange', 'red', 'green', 'grey' and 'roman' (for roman fonts, instead of sans serif fonts)
 % \moderncvtheme[green]{classic}                % idem
-\usepackage{fontawesome}
+% fontawesome5 ya lo carga moderncv (no cargar fontawesome v4: son incompatibles)
 \usepackage{luatexbase}
 \usepackage{microtype}
 
@@ -85,6 +85,7 @@
 \newcommand\mybitem[1]{%
   \parbox[t]{3mm}{\textbullet}\parbox[t]{14cm}{#1}\\[1.6mm]}
 
+\makeatletter % los comandos internos con @ requieren \makeatletter
 \DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
 \DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf}
 \DeclareOldFontCommand{\tt}{\normalfont\ttfamily}{\mathtt}
@@ -94,6 +95,7 @@
 \DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
 \DeclareRobustCommand*\cal{\@fontswitch\relax\mathcal}
 \DeclareRobustCommand*\mit{\@fontswitch\relax\mathnormal}
+\makeatother
 
 \newtoggle{es}
 \newcommand{\es}[2]{\iftoggle{es}{#1}{#2}}

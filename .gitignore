@@ -13,3 +13,6 @@
 *.pdf
 old_files/
 pdfs/
+
+# Carpeta de compilación de compile.sh
+build/

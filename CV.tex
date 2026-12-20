@@ -58,7 +58,7 @@
 \usepackage{footmisc} % enabling footnotes.
 \usepackage{academicons}
 \usepackage{ifthen}
-\usepackage{fontawesome}
+% fontawesome5 ya lo carga moderncv (no cargar fontawesome v4: son incompatibles)
 
 \recomputelengths                             % required when changes are made to page layout lengths
 
@@ -89,6 +89,7 @@
 \newcommand\mybitem[1]{%
   \parbox[t]{3mm}{\textbullet}\parbox[t]{14cm}{#1}\\[1.6mm]}
 
+\makeatletter % los comandos internos con @ requieren \makeatletter
 \DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
 \DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf}
 \DeclareOldFontCommand{\tt}{\normalfont\ttfamily}{\mathtt}
@@ -98,6 +99,7 @@
 \DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
 \DeclareRobustCommand*\cal{\@fontswitch\relax\mathcal}
 \DeclareRobustCommand*\mit{\@fontswitch\relax\mathnormal}
+\makeatother
 
 \newtoggle{es}
 \newcommand{\es}[2]{\iftoggle{es}{#1}{#2}}
@@ -180,7 +182,7 @@
   \myurls{https://www.researchgate.net/profile/Carlos\_Contreras\_Bolton}{\aiResearchGate} ~~~~
   \myurls{https://orcid.org/0000-0001-9549-4143}{\aiOrcid} ~~~~
   \myurls{https://dblp.org/pers/hd/b/Bolton:Carlos\_Contreras}{\aidblp} ~~~~
-  \myurls{https://www.linkedin.com/in/carloscontrerasbolton/}{\faLinkedinSquare} ~~~~
+  \myurls{https://www.linkedin.com/in/carloscontrerasbolton/}{\faLinkedin} ~~~~
   \myurls{https://github.com/contrerasbolton}{\faGithub}
   }
   \faHome~\myurl{https://sites.google.com/view/ccontrerasbolton}\\
@@ -259,7 +261,7 @@
   \cventry{\mar 2012 -- \jul 2015}{Profesor part-time}{Facultad de Ingeniería}{Universidad Andrés Bello.}{}{}
   \cventry{\mar 2012 -- \dec 2012}{Ayudante}{Ingeniería Civil en Informática}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}
   \cventry{\aug 2011 -- \aug 2012}{Ayudante}{Facultad de Ingeniería}{Universidad Andrés Bello.}{}{}
-  \cventry{\may 2010 -- \feb 2011}{Desarrollador de sistema}{SubDirección de Operación y Plataforma}{Dirección de Informática}{Pontificia Universidad Católica de Chile.}{}{}{}
+  \cventry{\may 2010 -- \feb 2011}{Desarrollador de sistema}{SubDirección de Operación y Plataforma}{Dirección de Informática}{Pontificia Universidad Católica de Chile.}{}
   \cventry{\mar 2010 -- \dec 2010}{Ayudante}{Departamento de Ingeniería Metalúrgica}{Universidad de Santiago de Chile.}{}{}
   \cventry{\jul 2009 -- \dec 2013}{Ayudante de Investigación}{Grupo de Optimización}{Departamento de Informática}{Universidad de Santiago de Chile.}{}
 }
@@ -272,7 +274,7 @@
   \cventry{\aug 2012 -- \sep 2015}{Part-time Lecturer}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}{}
   \cventry{\mar 2012 -- \jul 2015}{Part-time Lecturer}{Facultad de Ingeniería}{Universidad Andrés Bello.}{}{}
   \cventry{\mar 2012 -- \dec 2012}{Teaching Assistant}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}{}
-  \cventry{\aug 2011 -- \aug 2012}{Teaching Assistant}{Facultad de Ingeniería}{Universidad Andrés Bello.}{}{}{}
+  \cventry{\aug 2011 -- \aug 2012}{Teaching Assistant}{Facultad de Ingeniería}{Universidad Andrés Bello.}{}{}
   \cventry{\may 2010 -- \feb 2011}{System Developer}{Section of Operation and Platform}{Dirección de Informática}{Pontificia Universidad Católica de Chile.}{}
   \cventry{\mar 2010 -- \dec 2010}{Teaching Assistant}{Departamento de Ingeniería Metalúrgica}{Universidad de Santiago de Chile.}{}{}
   \cventry{\jul 2009 -- \dec 2013}{Research Assistant in Optimization Group}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}{}
@@ -352,8 +354,8 @@
     \cventry{2025}{Taller de Investigación}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{impartida como Profesor en 2025-2 y 2026-2.}{}
     \cventry{2022}{Introducción a la Innovación en Ingeniería}{a varias Ingenierías Civiles}{Facultad de Ingeniería}{impartida como Profesor en 2022-2.}{}
     \cventry{2020}{Programación Aplicada a la Ingeniería Industrial}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{impartida como Profesor durante ambos semestres desde 2020-2 al 2026-2 (impartido 13 veces).}{}
-    \cventry{2020}{Optimización II}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{impartida conjuntamente con la Prof. Rosa Medina durante los segundos semestres desde 2020 al 2026 (impartido 7 veces).}{}
     \cventry{2020}{Optimización I}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{impartida conjuntamente con la Prof. Rosa Medina durante los primeros semestres desde 2020 al 2026 (impartido 7 veces).}{}
+    \cventry{2020}{Optimización II}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{impartida conjuntamente con la Prof. Rosa Medina durante los segundos semestres desde 2020 al 2026 (impartido 7 veces).}{}
     
   \subsection{Postgrado}  
     \cventry{2024}{Tópicos en Optimización Combinatoria}{Doctorado y Magíster en Ciencias de la Computación}{Departamento de Ingeniería Informática y Ciencias de la Computación}{impartida como Profesor en 2024-2.}{}
@@ -400,7 +402,7 @@
     \subsection{Graduate}
     \cventry{2024}{Topics in Combinatorial Optimization}{Ph.D. and M.Sc. in Computer Science}{Departamento de Ingeniería Informática y Ciencias de la Computación}{given as Professor in 2024-2.}{}
     \cventry{2024}{Optimization}{Diploma in Artificial Intelligence}{Departamento de Ingeniería Informática y Ciencias de la Computación}{given as Professor in 2024-2.}{}
-    \cventry{2020}{Modern Algorithms for Production}{Ph.D. and M.Sc. in Industrial Engineering}{Departamento de Ingeniería Industrial}{given given jointly with Prof. Rosa Medina and Prof. Lorena Pradenas during the second semesters from 2020 to 2026 (taught 7 times).}{}
+    \cventry{2020}{Modern Algorithms for Production}{Ph.D. and M.Sc. in Industrial Engineering}{Departamento de Ingeniería Industrial}{given jointly with Prof. Rosa Medina and Prof. Lorena Pradenas during the second semesters from 2020 to 2026 (taught 7 times).}{}
     \cventry{2020}{Deterministic Models in Operations Research}{Ph.D. and M.Sc. in Industrial Engineering}{Departamento de Ingeniería Industrial}{given jointly with Prof. Rosa Medina and Prof. Lorena Pradenas during the first semesters from 2020 to 2026 (taught 7 times).}{}
 
     \subsection{Universidad de Santiago de Chile}
@@ -451,7 +453,7 @@
   \cventry{\jul 2013}{Google Scholars' Retreat}{Google.}{}{}{Como becario de
     Google Latam me invitaron a la oficina de Google en Nueva York con otros
     becarios de América Latina y EE.UU. para celebrar los logros, interactuar
-    con otros estudiosos, y escuchar charlass de los ingenieros de Google.}
+    con otros estudiosos, y escuchar charlas de los ingenieros de Google.}
   \cventry{\mar 2013}{Google USACH Scholarship}{Google.}{}{}{Premiado con la
     beca Google en el marco del convenio Google University Programs que busca
     recompensar a estudiantes de diversos orígenes para incentivar la
@@ -508,8 +510,8 @@
 \es
 {
   \section{Posiciones de visitante}
-  \cventry{\dec 2018}{Universidad del Bío-Bío.}{}{}{}{Investigador Visitante en el Departmento de
-    Industrial Engineering Ingeniería Industrial. Trabajando con Rodrigo Linfati.}
+  \cventry{\dec 2018}{Universidad del Bío-Bío.}{}{}{}{Investigador Visitante en el Departamento de
+    Ingeniería Industrial. Trabajando con Rodrigo Linfati.}
 }
 {
   \section{Visiting positions}
