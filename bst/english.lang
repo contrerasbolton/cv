@@ -109,11 +109,11 @@ MACRO {bologna} {"Bologna, Italy"}
 
 MACRO {rabat} {"Rabat, Morocco"}
 
-MACRO {amsterdam} {"Amsterdam, Netherlands"}
+MACRO {amsterdam} {"Amsterdam, the Netherlands"}
 
-MACRO {rio} {"Río de Janeiro, Brazil"}
+MACRO {rio} {"Rio de Janeiro, Brazil"}
 
-MACRO {saopaulo} {"Sao Paulo, Brazil"}
+MACRO {saopaulo} {"São Paulo, Brazil"}
 
 MACRO {tunez} {"Djerba Island, Tunisia"}
 
@@ -129,7 +129,7 @@ MACRO {curitiba} {"Curitiba, Brazil"}
 
 MACRO {montreal} {"Montreal, Canada"}
 
-MACRO {seoul} {"Seoul, Korea"}
+MACRO {seoul} {"Seoul, South Korea"}
 
 MACRO {marrakech} {"Marrakech, Morocco"}
 
@@ -141,7 +141,7 @@ MACRO {prague} {"Prague, Czech Republic"}
 
 %% Status
 
-MACRO {submitted} {"Under revision"}
+MACRO {submitted} {"Under review"}
 
 MACRO {appear} {"to appear"}
 
@@ -189,7 +189,7 @@ MACRO {BSC1}{"A metaheuristic for solving the {G}oogle machine reassignment prob
 
 MACRO {BSC2}{"A lagrangian matheuristic for the multidimensional knapsack problem"}
 
-MACRO {BSC3}{"A metaheuristic for the last‐mile delivery problem during major infectious disease outbreak"}
+MACRO {BSC3}{"A metaheuristic for the last‐mile delivery problem during a major infectious disease outbreak"}
 
 MACRO {BSC4}{"A matheuristic for solving the set union knapsack problem"}
 
@@ -203,11 +203,11 @@ MACRO {BSC8}{"An algorithm to solve the traveling salesman problem with time win
 
 MACRO {BSC9}{"Machine learning model to evaluate the performance of football players"}
 
-MACRO {BSC10}{"Daily scheduling for the assignment of loads of work in wood plants at CMPC Maderas SpA"}
+MACRO {BSC10}{"Daily scheduling for the assignment of workloads in wood plants at CMPC Maderas SpA"}
 
 MACRO {BSC11}{"Analysis applied to professional football leagues to assess whether loss aversion is associated with unethical behavior"}
 
-MACRO {BSC12}{"Elective surgery programming considering affinity and preferences in the surgical team"}
+MACRO {BSC12}{"Elective surgery scheduling considering affinity and preferences in the surgical team"}
 
 MACRO {BSC13}{"A multioperator genetic algorithm for the traveling salesman problem with job-times"}
 
@@ -227,7 +227,7 @@ MACRO {BSC20}{"A machine learning-based algorithm for the polynomial robust knap
 
 MACRO {BSC21}{"Optimization of the production plan in wood plants at CMPC Maderas SpA"}
 
-MACRO {BSC22}{"Model and resolution for the sim card migration problem in PedidosYa"}
+MACRO {BSC22}{"Model and resolution for the SIM card migration problem in PedidosYa"}
 
 MACRO {BSC23}{"Multi-objective metaheuristic for support vector machines with feature selection"}
 
@@ -243,7 +243,7 @@ MACRO {BSC28}{"Value of a statistical life: Linear regression versus symbolic re
 
 MACRO {BSC29}{"Retirement age in Chile: Linear regression versus symbolic regression"}
 
-MACRO {BSC30}{"Optimization of log flow to improve chip homogeneity at the Arauco pulp mill, complejo Horcones"}
+MACRO {BSC30}{"Optimization of log flow to improve chip homogeneity at the Arauco pulp mill, Horcones Complex"}
 
 MACRO {BSC31}{"A metaheuristic for the consistent traveling salesman problem"}
 
@@ -261,7 +261,7 @@ MACRO {BSC36}{"Optimization-based management model for the operation of a multi-
 
 MACRO {MSC1}{"A metaheuristic for the double traveling salesman problem with partial last-in-first-out loading constraints"}
 
-MACRO {MSC2}{"Elective surgery programming at a public hospital in {C}hile considering the affinity of surgical team and limited {ICU} capacity"}
+MACRO {MSC2}{"Elective surgery scheduling at a public hospital in {C}hile considering the affinity of surgical team and limited {ICU} capacity"}
 
 MACRO {MSC3}{"Automatic generation of algorithms for the traveling salesman problem with time-dependent service times"}
 

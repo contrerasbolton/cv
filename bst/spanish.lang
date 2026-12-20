@@ -55,33 +55,33 @@ FUNCTION {bbl.mthesis}
 { "Mag\'ister" }
 
 FUNCTION {bbl.phdthesis}
-{ "Tesis de Ph.D." }
+{ "Tesis de doctorado" }
 
 %% Months
 
-MACRO {jan} {"Enero"}
+MACRO {jan} {"enero de"}
 
-MACRO {feb} {"Febrero"}
+MACRO {feb} {"febrero de"}
 
-MACRO {mar} {"Marzo"}
+MACRO {mar} {"marzo de"}
 
-MACRO {apr} {"Abril"}
+MACRO {apr} {"abril de"}
 
-MACRO {may} {"Mayo"}
+MACRO {may} {"mayo de"}
 
-MACRO {jun} {"Junio"}
+MACRO {jun} {"junio de"}
 
-MACRO {jul} {"Julio"}
+MACRO {jul} {"julio de"}
 
-MACRO {aug} {"Agosto"}
+MACRO {aug} {"agosto de"}
 
-MACRO {sep} {"Septiembre"}
+MACRO {sep} {"septiembre de"}
 
-MACRO {oct} {"Octubre"}
+MACRO {oct} {"octubre de"}
 
-MACRO {nov} {"Noviembre"}
+MACRO {nov} {"noviembre de"}
 
-MACRO {dec} {"Diciembre"}
+MACRO {dec} {"diciembre de"}
 
 %% Indexing
 
@@ -91,7 +91,7 @@ MACRO {isi} {"\myurls{https://www.webofscience.com/wos/author/record/706245}{Ind
 
 MACRO {esci} {"\myurls{https://www.webofscience.com/wos/author/record/706245}{Indexada en WoS-ESCI}"}
 
-MACRO {scielo} {"\myurls{https://search.scielo.org/?q=\%28au\%3A\%28\%22contreras-bolton\%22\%29\%29&lang=e}{Indexada en SciELO}"}
+MACRO {scielo} {"\myurls{https://search.scielo.org/?q=\%28au\%3A\%28\%22contreras-bolton\%22\%29\%29&lang=es}{Indexada en SciELO}"}
 
 %% Places
 
@@ -109,13 +109,13 @@ MACRO {bangkok} {"Bangkok, Tailandia"}
 
 MACRO {rabat} {"Rabat, Marruecos"}
 
-MACRO {amsterdam} {"Amsterdam, Holanda"}
+MACRO {amsterdam} {"Amsterdam, Países Bajos"}
 
 MACRO {rio} {"Río de Janeiro, Brasil"}
 
-MACRO {saopaulo} {"Sao Paulo, Brasil"}
+MACRO {saopaulo} {"São Paulo, Brasil"}
 
-MACRO {tunez} {"Djerba Island, Túnez"}
+MACRO {tunez} {"Isla de Djerba, Túnez"}
 
 MACRO {stuttgart} {"Stuttgart, Alemania"}
 
@@ -131,7 +131,7 @@ MACRO {montreal} {"Montreal, Canadá"}
 
 MACRO {marrakech} {"Marrakech, Marruecos"}
 
-MACRO {seoul} {"Seúl, Corea"}
+MACRO {seoul} {"Seúl, Corea del Sur"}
 
 MACRO {ischia} {"Ischia, Italia"}
 
@@ -161,33 +161,33 @@ MACRO {LCC}{"Licenciatura en Ciencia de la Computación, Universidad de Santiago
 
 %% Co-supervision
 
-MACRO {coAdvisorJO}{"co-guíada con José Oliveros"}
+MACRO {coAdvisorJO}{"co-guiada con José Oliveros"}
 
-MACRO {coAdvisorVP}{"co-guíada con Víctor Parada"}
+MACRO {coAdvisorVP}{"co-guiada con Víctor Parada"}
 
-MACRO {coAdvisorJO-MR}{"co-guíada con José Oliveros y Manuel Rengifo"}
+MACRO {coAdvisorJO-MR}{"co-guiada con José Oliveros y Manuel Rengifo"}
 
-MACRO {coAdvisorGL}{"co-guíada con Guillermo Latorre"}
+MACRO {coAdvisorGL}{"co-guiada con Guillermo Latorre"}
 
-MACRO {coAdvisorJO-MR-SA}{"co-guíada con José Oliveros, Manuel Rengifo y Sebastián Astroza"} 
+MACRO {coAdvisorJO-MR-SA}{"co-guiada con José Oliveros, Manuel Rengifo y Sebastián Astroza"} 
 
-MACRO {coAdvisorJCC}{"co-guíada con Juan Carlos Caro"}
+MACRO {coAdvisorJCC}{"co-guiada con Juan Carlos Caro"}
 
-MACRO {coAdvisorRM}{"co-guíada con Rosa Medina"}
+MACRO {coAdvisorRM}{"co-guiada con Rosa Medina"}
 
-MACRO {coAdvisorMP}{"co-guíada con Marcela Parada"}
+MACRO {coAdvisorMP}{"co-guiada con Marcela Parada"}
 
-MACRO {coAdvisorSR}{"co-guíada con Sebastián Rodríguez"}
+MACRO {coAdvisorSR}{"co-guiada con Sebastián Rodríguez"}
 
-MACRO {coAdvisorLV}{"co-guíada con Luis Vergara"}
+MACRO {coAdvisorLV}{"co-guiada con Luis Vergara"}
 
-MACRO {coAdvisorLG}{"co-guíada con Lisdelys González"}
+MACRO {coAdvisorLG}{"co-guiada con Lisdelys González"}
 
 %% B.Sc.
 
 MACRO {BSC1}{"Una metaheurística para resolver el problema de reasignación de máquinas de {G}oogle"}
 
-MACRO {BSC2}{"Una metaheurı́stica lagrangiana para el problema de la mochila multidimensional"}
+MACRO {BSC2}{"Una matheurística lagrangiana para el problema de la mochila multidimensional"}
 
 MACRO {BSC3}{"Una metaheurística para el problema de entrega en la última milla durante el brote de enfermedades infecciosas"}
 
@@ -195,9 +195,9 @@ MACRO {BSC4}{"Una matheurística para la resolución del set union knapsack prob
 
 MACRO {BSC5}{"Una metaheurística para el problema de planificación de ruta más corta multipunto"}
 
-MACRO {BSC6}{"Una metaheurística para el problema de conjunto dominante con capacidad mínima"}
+MACRO {BSC6}{"Una metaheurística para el problema del conjunto dominante mínimo capacitado"}
 
-MACRO {BSC7}{"Evaluación de logros e impactos de la implementación de plataforma CRM (Customer Relationship Management) de Salesforce en CMPC Pulp S.A"}
+MACRO {BSC7}{"Evaluación de logros e impactos de la implementación de plataforma CRM (Customer Relationship Management) de Salesforce en CMPC Pulp S.A."}
 
 MACRO {BSC8}{"Un algoritmo para resolver el problema del vendedor viajero con ventanas de tiempo para servicios postales"}
 
@@ -227,9 +227,9 @@ MACRO {BSC20}{"Un algoritmo basado en machine learning para el problema polinomi
 
 MACRO {BSC21}{"Optimización del plan de producción en plantas de madera en CMPC Maderas SpA"}
 
-MACRO {BSC22}{"Modelo y resolución para el problema de migración de tarjetas sim de PedidosYa"}
+MACRO {BSC22}{"Modelo y resolución para el problema de migración de tarjetas SIM de PedidosYa"}
 
-MACRO {BSC23}{"Metaheurı́stica multiobjetivo para support vector machines con feature selection"}
+MACRO {BSC23}{"Metaheurística multiobjetivo para support vector machines con feature selection"}
 
 MACRO {BSC24}{"Un algoritmo heurístico generado automáticamente para el variable size bin packing problem with time windows utilizando programación genética"}
 
@@ -261,7 +261,7 @@ MACRO {BSC36}{"Modelo de gestión basado en optimización para la operación de 
 
 MACRO {MSC1}{"Una metaheurística para el problema del vendedor viajero doble con restricciones de cargas parciales, el último en entrar es el primero en salir"}
 
-MACRO {MSC2}{"Programando cirugı́as electivas para un hospital público de {C}hile con afinidad en equipos quirúrgicos y capacidad de unidades {UCI}"}
+MACRO {MSC2}{"Programando cirugías electivas para un hospital público de {C}hile con afinidad en equipos quirúrgicos y capacidad de unidades {UCI}"}
 
 MACRO {MSC3}{"Generación automática de algoritmos para el problema del vendedor viajero con tiempo de servicio en los nodos"}
 
