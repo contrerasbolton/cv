@@ -115,7 +115,8 @@
 % Idioma (es) y versión corta (short), según el jobname
 % ----------------------------------------------------------------------------------
 \newtoggle{es}
-\newcommand{\es}[2]{\iftoggle{es}{#1}{#2}}
+% \tr{texto en español}{text in English}: elige según el idioma del documento
+\newcommand{\tr}[2]{\iftoggle{es}{#1}{#2}}
 \newtoggle{short}
 \newcommand{\short}[2]{\iftoggle{short}{#1}{#2}}
 
@@ -123,7 +124,7 @@
 \IfBeginWith{\jobname}{\detokenize{shortCV}}{\toggletrue{short}}{\togglefalse{short}}
 
 % Meses (con espacio no separable) y fecha "mes año"
-\es{
+\tr{
   \newdateformat{monthyeardate}{\monthname[\THEMONTH] de \THEYEAR}
   \newcommand{\jan}{enero~}      \newcommand{\feb}{febrero~}
   \newcommand{\mar}{marzo~}      \newcommand{\apr}{abril~}

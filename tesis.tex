@@ -9,35 +9,21 @@
 \setlength{\hintscolumnwidth}{3.2cm}   % columna de fechas más ancha en este documento
 \recomputelengths
 
-\es{
-  \newcites{Pregrado,Master,Doctorado}{{Memorias de título},{Tesis de magíster},{Tesis de doctorado}}
-}
-{
-  \newcites{Pregrado,Master,Doctorado}{{Final undergraduate projects},{M.Sc. theses},{Ph.D. theses}}
-}
-\es{
-%% \section{Publicaciones}
+\newcites{Pregrado,Master,Doctorado}{%
+  {\tr{Memorias de título}{Final undergraduate projects}},%
+  {\tr{Tesis de magíster}{M.Sc. theses}},%
+  {\tr{Tesis de doctorado}{Ph.D. theses}}}
+
 \firstname{}
-\familyname{Supervisión de tesis$\qquad$}
-}
-{
-\firstname{}
-\familyname{Supervised theses$\qquad$}
-}
+\familyname{\tr{Supervisión de tesis}{Supervised theses}$\qquad$}
 % ----------------------------------------------------------------------------------
 % content
 % ----------------------------------------------------------------------------------
 \begin{document}
 \maketitle
 
-%% Load supervision file
-\es{
-\section{Resumen}
+\section{\tr{Resumen}{Summary}}
 \input{supervision.tex}
-}{
-\section{Summary}
-\input{supervision.tex}
-}
 
 \short
 {
@@ -46,14 +32,14 @@
 \nociteDoctorado{*}
 
 \nociteMaster{*}
-\es{\bibliographystyleMaster{spanish}}{\bibliographystyleMaster{english}}
+\bibliographystyleMaster{\tr{spanish}{english}}
 \bibliographyMaster{supervisorMaster}
 
 \nocitePregrado{*}
-\es{\bibliographystylePregrado{spanish}}{\bibliographystylePregrado{english}}
+\bibliographystylePregrado{\tr{spanish}{english}}
 \bibliographyPregrado{supervisorPregrado}
 
-%% \es{\bibliographystyleDoctorado{spanish}}{\bibliographystyleDoctorado{english}}
+%% \bibliographystyleDoctorado{\tr{spanish}{english}}
 %% \bibliographyDoctorado{supervisorDoctorado}
 }
 

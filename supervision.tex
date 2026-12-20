@@ -15,22 +15,12 @@
   \newcommand{\TDr}{2} %% Tesis de doctorado revisadas
 
 
-\newcommand{\printStudents}[2]{\ifthenelse{\equal{#1}{1}}{#1 #2 student}{#1 #2 students}}
-\newcommand{\printEstudiantes}[2]{\ifthenelse{\equal{#1}{1}}{#1 estudiante de #2}{#1 estudiantes de #2}}
+% \nstudents{cantidad}{nivel en español}{nivel en inglés}: "3 estudiantes de magíster" / "3 M.Sc. students"
+\newcommand{\nstudents}[3]{\tr{#1 \ifthenelse{\equal{#1}{1}}{estudiante}{estudiantes} de #2}{#1 #3 \ifthenelse{\equal{#1}{1}}{student}{students}}}
 
-%\printEstudiantes{\PTp}
-\es{
-    \section{Memorias de título y tesis supervisadas}
-    \cvitem{En progreso}{\printEstudiantes{\PTp}{pregrado}\ifthenelse{\equal{\thing}{\MTp}}{}{, \printEstudiantes{\MTp}{magíster}}\ifthenelse{\equal{\thing}{\DTp}}{}{ y \printEstudiantes{\DTp}{doctorado}}.}
-    \cvitem{Finalizadas}{\printEstudiantes{\PTf}{pregrado} y \printEstudiantes{\MTf}{magíster}.}
-    \section{Comisión evaluadora de memorias de título y tesis}
-    \cvitem{}{\MTr ~Memorias de título, \TMr ~tesis de magíster y \TDr ~tesis de doctorado.}
-    
-  }{
-    \section{Supervised final undergraduate projects and theses}
-    \cvitem{Ongoing}{\printStudents{\PTp}{undergraduate}\ifthenelse{\equal{\thing}{\MTp}}{}{, \printStudents{\MTp}{M.Sc.}}\ifthenelse{\equal{\thing}{\DTp}}{}{ and \printStudents{\DTp}{Ph.D.}}.}
-    \cvitem{Finished}{\printStudents{\PTf{}}{undergraduate} and \printStudents{\MTf}{M.Sc.}.}
-    \section{Final undergraduate projects and theses assessment committee}
-    \cvitem{}{\MTr ~final undergraduate projects, \TMr ~M.Sc. theses, and \TDr ~Ph.D. theses.}
-  }
+\section{\tr{Memorias de título y tesis supervisadas}{Supervised final undergraduate projects and theses}}
+\cvitem{\tr{En progreso}{Ongoing}}{\nstudents{\PTp}{pregrado}{undergraduate}\ifthenelse{\equal{\thing}{\MTp}}{}{, \nstudents{\MTp}{magíster}{M.Sc.}}\ifthenelse{\equal{\thing}{\DTp}}{}{ \tr{y}{and} \nstudents{\DTp}{doctorado}{Ph.D.}}.}
+\cvitem{\tr{Finalizadas}{Finished}}{\nstudents{\PTf}{pregrado}{undergraduate} \tr{y}{and} \nstudents{\MTf}{magíster}{M.Sc.}.}
+\section{\tr{Comisión evaluadora de memorias de título y tesis}{Final undergraduate projects and theses assessment committee}}
+\cvitem{}{\MTr ~\tr{Memorias de título}{final undergraduate projects}, \TMr ~\tr{tesis de magíster y}{M.Sc. theses, and} \TDr ~\tr{tesis de doctorado}{Ph.D. theses}.}
 } %% no quitar, las referencias se comienzan a juntar palabras

@@ -3,35 +3,32 @@
 % This work may be distributed and/or modified under the
 % conditions of the LaTeX Project Public License version 1.3c,
 % available at http://www.latex-project.org/lppl/.
+%
+% Cada texto se escribe una sola vez: \tr{español}{English} elige según el idioma
+% del documento (cv_es -> español; cv_en y shortCV_en -> inglés).
 
 \documentclass[11pt,a4paper]{moderncv}
 \input{preamble.tex}
 
-\es{
-  \newcites{Sometido,Revista,Libro,Proceeding,Conferencia}{{Artículos sometidos en revistas científicas (bajo revisión)},{Artículos en revistas científicas},{Capítulos de libros},{Conferencias indexadas},{Otras conferencias y charlas internacionales}}
-}
-{
-  \newcites{Sometido,Revista,Libro,Proceeding,Conferencia}{{Journal submitted articles (under revision)},{Journal articles},{Books chapters},{Proceedings of indexed conferences},{Other international conferences and talks}}
-}
+\newcites{Sometido,Revista,Libro,Proceeding,Conferencia}{%
+  {\tr{Artículos sometidos en revistas científicas (bajo revisión)}{Journal submitted articles (under revision)}},%
+  {\tr{Artículos en revistas científicas}{Journal articles}},%
+  {\tr{Capítulos de libros}{Books chapters}},%
+  {\tr{Conferencias indexadas}{Proceedings of indexed conferences}},%
+  {\tr{Otras conferencias y charlas internacionales}{Other international conferences and talks}}}
 
 % ----------------------------------------------------------------------------------
 % content
 % ----------------------------------------------------------------------------------
 \begin{document}
 \maketitle
-\es {
-  \section{Información de contacto}
-  \textbf{Profesor Asistente}\\
-  Departamento de Ingeniería Industrial\\%\footnotemark[1]\\
-  Universidad de Concepción\\
-  \AddressOfficial
-}{
-  \section{Contact information}
-  \textbf{Assistant Professor}\\
-  Departamento de Ingeniería Industrial \\%\footnotemark[1]\\
-  Universidad de Concepción\\
-  \AddressOfficial
-}
+
+\section{\tr{Información de contacto}{Contact information}}
+\textbf{\tr{Profesor Asistente}{Assistant Professor}}\\
+Departamento de Ingeniería Industrial\\
+Universidad de Concepción\\
+\AddressOfficial
+
 {
 \section{
   \myurls{\urlScholar}{\aiGoogleScholar} ~~~~
@@ -46,429 +43,260 @@
   \faHome~\myurl{\urlHome}\\
   \faEnvelope~\myurl{\correo}\\
   \faPhone~\telefono
-  }
-
-  \es {
-    \selectlanguage{spanish}
-    \footnotetext[1]{Última actualización en \monthyeardate\today}
-  }{
-    \selectlanguage{english}
-    \footnotetext[1]{Last updated on \monthyeardate\today}
-  }
-  \es{
-    \section{Posición actual}
-    \cventry{Desde \jan 2020}{Profesor Asistente}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-  }{
-    \section{Current position}
-    \cventry{From \jan 2020}{Assistant Professor}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-  }
-
-\es {
-  \section{Formación académica}
-  \cventry{2016 -- 2018}{Dottore di Ricerca in Ingegneria Biomedica, Elettrica e dei Sistemi}{Doctor en Ingeniería Biomédica, Eléctrica y de Sistemas}{Università di Bologna}{Italia. Especialización en Investigación de Operaciones.}{
-    Tesis: ``Algorithms for Variants of Routing Problems''. \newline
-    Supervisores: Paolo Toth - Valentina Cacchiani - Daniele Vigo %La defensa tendrá lugar en \mar 2019
 }
-  \cventry{2011 -- 2013}{Magíster en Ingeniería Informática}{Universidad de Santiago de
-    Chile.}{}{}{Tesis: ``Combinación Automática de Operadores de un Algoritmo Genético
-    para resolver el Problema del Vendedor Viajero Simétrico''.\newline
-    Supervisor: Víctor Parada}
-  \cventry{2005 -- 2010}{Licenciado en Ciencia de la Computación}{Analista en Computación Científica}{Universidad de Santiago de Chile.}{}{Tesis: ``Generación Automática de Algoritmos para el problema de Coloración de Vértices''.\newline
-    Supervisores: Rúben Carvajal Schiaffino - Víctor Parada}
-  %% \cventry{2001 -- 2004}{Enseñanza Media}{Liceo Manuel Barros Borgoño}{Santiago, Chile.}{}{}
-}
-{
-  \section{Education}
-  \cventry{2016 -- 2018}{Ph.D. in Biomedical, Electrical and System Engineering}{Dottore di Ricerca in Ingegneria Biomedica, Elettrica e dei Sistemi}
+
+\tr{\selectlanguage{spanish}}{\selectlanguage{english}}
+\footnotetext[1]{\tr{Última actualización en}{Last updated on} \monthyeardate\today}
+
+% ----------------------------------------------------------------------------------
+\section{\tr{Posición actual}{Current position}}
+\cventry{\tr{Desde}{From} \jan 2020}{\tr{Profesor Asistente}{Assistant Professor}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+
+% ----------------------------------------------------------------------------------
+\section{\tr{Formación académica}{Education}}
+\cventry{2016 -- 2018}
+  {\tr{Dottore di Ricerca in Ingegneria Biomedica, Elettrica e dei Sistemi}{Ph.D. in Biomedical, Electrical and System Engineering}}
+  {\tr{Doctor en Ingeniería Biomédica, Eléctrica y de Sistemas}{Dottore di Ricerca in Ingegneria Biomedica, Elettrica e dei Sistemi}}
   {Università di Bologna}
-  {Italy. Majoring in Operations Research.}{
-    Thesis: ``Algorithms for Variants of Routing Problems''.  \newline
-    Advisors: Paolo Toth - Valentina Cacchiani - Daniele Vigo
-  }
-  \cventry{2011 -- 2013}{M.Sc. in Computer Science Engineering}{Universidad
-    de Santiago de Chile.}{}{}{Thesis: ``Automatic Combination of Operators in a
-    Genetic Algorithm to solve the Symmetric Traveling Salesman Problem''.\newline
-    Advisor: Víctor Parada}
-  \cventry{2005 -- 2010}{B.Sc. in Computer Science}{Professional Degree in
-    Analyst in Scientific Computing}{Universidad de Santiago de Chile.}{}{Thesis: ``Automatic Generation of Algorithms for the Vertex Coloring Problem''.\newline
-    Advisors: Rúben Carvajal Schiaffino - Víctor Parada}
-}
-\es{
-  \section{Proyectos de investigación}
-  
-    \cventry{2026}{FOVI: Fomento a la Vinculación Internacional (ANID)}{Consolidación de capacidades científicas en logística resiliente y viabilidad de cadenas de suministro ante el cambio climático}{Código FOVI250059}{\textbf{Investigador Asociado}.}{}
-    \cventry{2024 -- 2026}{FONDECYT Iniciación (ANID)}{Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}{Código 11241132}{\textbf{Investigador Principal}.}{}
-    \cventry{2023 -- 2026}{FONDECYT Regular (ANID)}{Trajectory-based metaheuristic algorithms for new variants of the VRP}{Código 1230125}{\textbf{Co-investigador}.}{}
-    \cventry{2020 -- 2022}{VRID Iniciación (UDEC)}{Generación automática de algoritmos metaheurísticos para variantes del problema del vendedor viajero}{Código 220.097.016-INI}{\textbf{Investigador Principal}.}{}
-}{
-  \section{Research grants} 
-	\cventry{2026}{FOVI: International Partnerships Promotion (ANID)}{Consolidation of scientific capabilities in resilient logistics and viability of supply chains in the face of climate change}{Project number FOVI250059}{\textbf{Associate Investigator}.}{}
-      \cventry{2024 -- 2026}{FONDECYT Iniciación (ANID)}{Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}{Project number 11241132}{\textbf{Principal Investigator}.}{}
-      \cventry{2023 -- 2026}{FONDECYT Regular (ANID)}{Trajectory-based metaheuristic algorithms for new variants of the VRP}{Project number 1230125}{\textbf{Co-investigator}.}{}
-      \cventry{2020 -- 2022}{VRID Iniciación (UDEC)}{Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}{Project number 220.097.016-INI}{\textbf{Principal Investigator}.}{}
-}
-%%\newpage
-\es
-{
-  \section{Posiciones pasadas}
-  \cventry{\mar 2019 -- \jan 2020}{Investigador Postdoctoral y Profesor part-time}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}{}
-  \cventry{\nov 2015 -- \oct 2018}{Estudiante de Doctorado}{Dottorato di Ricerca in Ingegneria Biomedica, Elettrica, dei Sistemi}{Dipartimento
-  di Ingegneria dell’Energia Elettrica e dell’Informazione ``Guglielmo Marconi''}{Università di Bologna.}{}
-  \cventry{\jul 2015 -- \oct 2015}{Desarrollador de software y Asistente de Investigación}{Instituto Sistemas Complejos de Ingeniería.}{}{}{}
-  \cventry{\aug 2012 -- \sep 2015}{Profesor part-time}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}{}
-  \cventry{\mar 2012 -- \jul 2015}{Profesor part-time}{Facultad de Ingeniería}{Universidad Andrés Bello.}{}{}
-  \cventry{\mar 2012 -- \dec 2012}{Ayudante}{Ingeniería Civil en Informática}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}
-  \cventry{\aug 2011 -- \aug 2012}{Ayudante}{Facultad de Ingeniería}{Universidad Andrés Bello.}{}{}
-  \cventry{\may 2010 -- \feb 2011}{Desarrollador de sistema}{SubDirección de Operación y Plataforma}{Dirección de Informática}{Pontificia Universidad Católica de Chile.}{}
-  \cventry{\mar 2010 -- \dec 2010}{Ayudante}{Departamento de Ingeniería Metalúrgica}{Universidad de Santiago de Chile.}{}{}
-  \cventry{\jul 2009 -- \dec 2013}{Ayudante de Investigación}{Grupo de Optimización}{Departamento de Informática}{Universidad de Santiago de Chile.}{}
-}
-{
-  \section{Past positions}
-  \cventry{\mar 2019 -- \jan 2020}{Postdoctoral Researcher and Lecturer}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}{}
-  \cventry{\nov 2015 -- \oct 2018}{Ph.D. Student}{Ph.D. Programme Biomedical, Electrical and System Engineering}{Dipartimento
-  di Ingegneria dell’Energia Elettrica e dell’Informazione ``Guglielmo Marconi''}{Università di Bologna.}{}
-  \cventry{\jul 2015 -- \oct 2015}{Software Developer and Research Assistant}{Instituto Sistemas Complejos de Ingeniería.}{}{}{}
-  \cventry{\aug 2012 -- \sep 2015}{Part-time Lecturer}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}{}
-  \cventry{\mar 2012 -- \jul 2015}{Part-time Lecturer}{Facultad de Ingeniería}{Universidad Andrés Bello.}{}{}
-  \cventry{\mar 2012 -- \dec 2012}{Teaching Assistant}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}{}
-  \cventry{\aug 2011 -- \aug 2012}{Teaching Assistant}{Facultad de Ingeniería}{Universidad Andrés Bello.}{}{}
-  \cventry{\may 2010 -- \feb 2011}{System Developer}{Section of Operation and Platform}{Dirección de Informática}{Pontificia Universidad Católica de Chile.}{}
-  \cventry{\mar 2010 -- \dec 2010}{Teaching Assistant}{Departamento de Ingeniería Metalúrgica}{Universidad de Santiago de Chile.}{}{}
-  \cventry{\jul 2009 -- \dec 2013}{Research Assistant in Optimization Group}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}{}
-}
-\es{
-\section{Nombramientos docentes y académicos}
-\cventry{Desde 2025}{Profesor Claustro}{Doctorado en Ingeniería Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{} % 2 años, desde 07/03/2022. claustro 3 años, desde 21/01/2025.
-\cventry{Desde 2025}{Profesor Claustro}{Doctorado en Ciencias de la Computación}{Departamento de Ingeniería Informática y Ciencias de la Computación}{Universidad de Concepción.}{} % 3 años, desde 24/04/2025.
-\cventry{Desde 2025}{Profesor Claustro}{Magíster en Gestión Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{} % 3 años, desde 24/04/2025.
-\cventry{Desde 2024}{Profesor Claustro}{Magíster en Ciencias de la Computación}{Departamento de Ingeniería Informática y Ciencias de la Computación}{Universidad de Concepción.}{} % 3 años, desde 25/01/2024.
-\cventry{Desde 2021}{Profesor Claustro}{Magíster en Ingeniería Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{} % 3 años, desde 02/03/2021.
-\cventry{Desde 2020}{Profesor Asistente}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+  {\tr{Italia. Especialización en Investigación de Operaciones.}{Italy. Majoring in Operations Research.}}
+  {\tr{Tesis}{Thesis}: ``Algorithms for Variants of Routing Problems''. \newline
+   \tr{Supervisores}{Advisors}: Paolo Toth - Valentina Cacchiani - Daniele Vigo}
+\cventry{2011 -- 2013}
+  {\tr{Magíster en Ingeniería Informática}{M.Sc. in Computer Science Engineering}}
+  {Universidad de Santiago de Chile.}{}{}
+  {\tr{Tesis: ``Combinación Automática de Operadores de un Algoritmo Genético para resolver el Problema del Vendedor Viajero Simétrico''.}
+      {Thesis: ``Automatic Combination of Operators in a Genetic Algorithm to solve the Symmetric Traveling Salesman Problem''.}\newline
+   \tr{Supervisor}{Advisor}: Víctor Parada}
+\cventry{2005 -- 2010}
+  {\tr{Licenciado en Ciencia de la Computación}{B.Sc. in Computer Science}}
+  {\tr{Analista en Computación Científica}{Professional Degree in Analyst in Scientific Computing}}
+  {Universidad de Santiago de Chile.}{}
+  {\tr{Tesis: ``Generación Automática de Algoritmos para el problema de Coloración de Vértices''.}
+      {Thesis: ``Automatic Generation of Algorithms for the Vertex Coloring Problem''.}\newline
+   \tr{Supervisores}{Advisors}: Rúben Carvajal Schiaffino - Víctor Parada}
 
-\section{Servicios docentes}
-\subsection{Pregrado}
-\cventry{Desde \oct 2026}{Miembro del consejo de carrera de Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{Desde \aug 2026}{Coordinador de Prácticas}{Práctica Laboral y Profesional para Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
-\cventry{\sep 2024 -- \sep 2026}{Jefe de Carrera}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
-\cventry{\sep 2024 -- \sep 2026}{Miembro del consejo de pregrado de la Facultad de Ingeniería}{Facultad Ingeniería}{Universidad de Concepción.}{}{}
-\cventry{\sep 2024 -- \sep 2026}{Presidente del consejo de carrera de Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{\sep 2024 -- \sep 2026}{Presidente del comité de docencia y asuntos estudiantiles}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
-\cventry{\mar 2022 -- \aug 2024}{Miembro del consejo de carrera de Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+% ----------------------------------------------------------------------------------
+\section{\tr{Proyectos de investigación}{Research grants}}
+\cventry{2026}
+  {\tr{FOVI: Fomento a la Vinculación Internacional (ANID)}{FOVI: International Partnerships Promotion (ANID)}}
+  {\tr{Consolidación de capacidades científicas en logística resiliente y viabilidad de cadenas de suministro ante el cambio climático}
+      {Consolidation of scientific capabilities in resilient logistics and viability of supply chains in the face of climate change}}
+  {\tr{Código}{Project number} FOVI250059}{\textbf{\tr{Investigador Asociado}{Associate Investigator}}.}{}
+\cventry{2024 -- 2026}{FONDECYT Iniciación (ANID)}
+  {Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}
+  {\tr{Código}{Project number} 11241132}{\textbf{\tr{Investigador Principal}{Principal Investigator}}.}{}
+\cventry{2023 -- 2026}{FONDECYT Regular (ANID)}
+  {Trajectory-based metaheuristic algorithms for new variants of the VRP}
+  {\tr{Código}{Project number} 1230125}{\textbf{\tr{Co-investigador}{Co-investigator}}.}{}
+\cventry{2020 -- 2022}{VRID Iniciación (UDEC)}
+  {\tr{Generación automática de algoritmos metaheurísticos para variantes del problema del vendedor viajero}
+      {Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}}
+  {\tr{Código}{Project number} 220.097.016-INI}{\textbf{\tr{Investigador Principal}{Principal Investigator}}.}{}
 
-\subsection{Postgrado}
-\cventry{Desde \sep 2026}{Director del Doctorado en Ingeniería Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{Desde \sep 2026}{Director del Magíster en Ingeniería Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{Desde 2025}{Miembro del comité de Doctorado en Ingeniería Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{Desde 2025}{Miembro del comité de Magíster en Gestión Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{Desde 2020}{Miembro del comité de Magíster en Ingeniería Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+% ----------------------------------------------------------------------------------
+\section{\tr{Posiciones pasadas}{Past positions}}
+\cventry{\mar 2019 -- \jan 2020}{\tr{Investigador Postdoctoral y Profesor part-time}{Postdoctoral Researcher and Lecturer}}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}{}
+\cventry{\nov 2015 -- \oct 2018}{\tr{Estudiante de Doctorado}{Ph.D. Student}}
+  {\tr{Dottorato di Ricerca in Ingegneria Biomedica, Elettrica, dei Sistemi}{Ph.D. Programme Biomedical, Electrical and System Engineering}}
+  {Dipartimento di Ingegneria dell’Energia Elettrica e dell’Informazione ``Guglielmo Marconi''}{Università di Bologna.}{}
+\cventry{\jul 2015 -- \oct 2015}{\tr{Desarrollador de software y Asistente de Investigación}{Software Developer and Research Assistant}}{Instituto Sistemas Complejos de Ingeniería.}{}{}{}
+\cventry{\aug 2012 -- \sep 2015}{\tr{Profesor part-time}{Part-time Lecturer}}{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}{}{}
+\cventry{\mar 2012 -- \jul 2015}{\tr{Profesor part-time}{Part-time Lecturer}}{Facultad de Ingeniería}{Universidad Andrés Bello.}{}{}
+\cventry{\mar 2012 -- \dec 2012}{\tr{Ayudante}{Teaching Assistant}}
+  {\tr{Ingeniería Civil en Informática}{Departamento de Ingeniería Informática}}
+  {\tr{Departamento de Ingeniería Informática}{Universidad de Santiago de Chile.}}
+  {\tr{Universidad de Santiago de Chile.}{}}{}
+\cventry{\aug 2011 -- \aug 2012}{\tr{Ayudante}{Teaching Assistant}}{Facultad de Ingeniería}{Universidad Andrés Bello.}{}{}
+\cventry{\may 2010 -- \feb 2011}{\tr{Desarrollador de sistema}{System Developer}}{\tr{SubDirección de Operación y Plataforma}{Section of Operation and Platform}}{Dirección de Informática}{Pontificia Universidad Católica de Chile.}{}
+\cventry{\mar 2010 -- \dec 2010}{\tr{Ayudante}{Teaching Assistant}}{Departamento de Ingeniería Metalúrgica}{Universidad de Santiago de Chile.}{}{}
+\cventry{\jul 2009 -- \dec 2013}{\tr{Ayudante de Investigación}{Research Assistant in Optimization Group}}
+  {\tr{Grupo de Optimización}{Departamento de Ingeniería Informática}}
+  {\tr{Departamento de Informática}{Universidad de Santiago de Chile.}}
+  {\tr{Universidad de Santiago de Chile.}{}}{}
 
-%%\newpage
-\section{Preparación en docencia}
-    \cventry{2021}{Diplomado en formación, aprendizaje y evaluación en educación superior}{Universidad de Concepción.}{}{}{}
-}
-{
-\section{Teaching and academic appointments}
-\cventry{From 2025}{Claustro Professor}{Ph.D. in Industrial Engineering}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
-\cventry{From 2025}{Claustro Professor}{Ph.D. in Computer Science}{Departamento de Ingeniería Informática y Ciencias de la Computación}{Universidad de Concepción.}{}
-\cventry{From 2025}{Claustro Professor}{M.Sc. in Industrial Management}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
-\cventry{From 2024}{Claustro Professor}{M.Sc. in Computer Science}{Departamento de Ingeniería Informática y Ciencias de la Computación}{Universidad de Concepción.}{}
-\cventry{From 2021}{Claustro Professor}{M.Sc. in Industrial Engineering}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
-\cventry{From 2020}{Assistant Professor}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+% ----------------------------------------------------------------------------------
+\section{\tr{Nombramientos docentes y académicos}{Teaching and academic appointments}}
+% Claustro: Doctorado Ing. Industrial 2 años desde 07/03/2022, 3 años desde 21/01/2025;
+% Doctorado y Magíster en Cs. de la Computación y Magíster en Gestión Industrial: 3 años desde 24/04/2025;
+% Magíster en Cs. de la Computación: 3 años desde 25/01/2024; Magíster Ing. Industrial: 3 años desde 02/03/2021.
+\cventry{\tr{Desde}{From} 2025}{\tr{Profesor Claustro}{Claustro Professor}}{\tr{Doctorado en Ingeniería Industrial}{Ph.D. in Industrial Engineering}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
+\cventry{\tr{Desde}{From} 2025}{\tr{Profesor Claustro}{Claustro Professor}}{\tr{Doctorado en Ciencias de la Computación}{Ph.D. in Computer Science}}{Departamento de Ingeniería Informática y Ciencias de la Computación}{Universidad de Concepción.}{}
+\cventry{\tr{Desde}{From} 2025}{\tr{Profesor Claustro}{Claustro Professor}}{\tr{Magíster en Gestión Industrial}{M.Sc. in Industrial Management}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
+\cventry{\tr{Desde}{From} 2024}{\tr{Profesor Claustro}{Claustro Professor}}{\tr{Magíster en Ciencias de la Computación}{M.Sc. in Computer Science}}{Departamento de Ingeniería Informática y Ciencias de la Computación}{Universidad de Concepción.}{}
+\cventry{\tr{Desde}{From} 2021}{\tr{Profesor Claustro}{Claustro Professor}}{\tr{Magíster en Ingeniería Industrial}{M.Sc. in Industrial Engineering}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
+\cventry{\tr{Desde}{From} 2020}{\tr{Profesor Asistente}{Assistant Professor}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
 
-\section{Teaching service}
-\subsection{Undergraduate}
+% ----------------------------------------------------------------------------------
+\section{\tr{Servicios docentes}{Teaching service}}
+\subsection{\tr{Pregrado}{Undergraduate}}
+\cventry{\tr{Desde}{From} \oct 2026}{\tr{Miembro del consejo de carrera de Ingeniería Civil Industrial}{Member of the Council of Industrial Engineering}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+\cventry{\tr{Desde}{From} \aug 2026}{\tr{Coordinador de Prácticas}{Internship Coordinator}}{\tr{Práctica Laboral y Profesional para Ingeniería Civil Industrial}{Labor and Professional Internships for Industrial Engineering}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
+\cventry{\sep 2024 -- \sep 2026}{\tr{Jefe de Carrera}{Undergraduate Program Officer}}{\tr{Ingeniería Civil Industrial}{Industrial Engineering}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
+\cventry{\sep 2024 -- \sep 2026}{\tr{Miembro del consejo de pregrado de la Facultad de Ingeniería}{Member of the undergraduate council of the Faculty of Engineering}}{Facultad Ingeniería}{Universidad de Concepción.}{}{}
+\cventry{\sep 2024 -- \sep 2026}{\tr{Presidente del consejo de carrera de Ingeniería Civil Industrial}{President of the Council of Industrial Engineering}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+\cventry{\sep 2024 -- \sep 2026}{\tr{Presidente del comité de docencia y asuntos estudiantiles}{President of the teaching and student affairs committee}}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
+\cventry{\mar 2022 -- \aug 2024}{\tr{Miembro del consejo de carrera de Ingeniería Civil Industrial}{Member of the Council of Industrial Engineering}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
 
-\cventry{From \oct 2026}{Member of the Council of Industrial Engineering}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{From \aug 2026}{Internship Coordinator}{Labor and Professional Internships for Industrial Engineering}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
-\cventry{\sep 2024 -- \sep 2026}{Undergraduate Program Officer}{Industrial Engineering}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{} 
-\cventry{\sep 2024 -- \sep 2026}{Member of the undergraduate council of the Faculty of Engineering}{Facultad Ingeniería}{Universidad de Concepción.}{}{}
-\cventry{\sep 2024 -- \sep 2026}{President of the Council of Industrial Engineering}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{\sep 2024 -- \sep 2026}{President of the teaching and student affairs committee}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}
-\cventry{\mar 2022 -- \aug 2024}{Member of the Council of Industrial Engineering}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+\subsection{\tr{Postgrado}{Graduate}}
+\cventry{\tr{Desde}{From} \sep 2026}{\tr{Director del Doctorado en Ingeniería Industrial}{Director of the Ph.D. in Industrial Engineering}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+\cventry{\tr{Desde}{From} \sep 2026}{\tr{Director del Magíster en Ingeniería Industrial}{Director of the M.Sc. in Industrial Engineering}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+\cventry{\tr{Desde}{From} 2025}{\tr{Miembro del comité de Doctorado en Ingeniería Industrial}{Member of the Committee of Ph.D. in Industrial Engineering}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+\cventry{\tr{Desde}{From} 2025}{\tr{Miembro del comité de Magíster en Gestión Industrial}{Member of the Committee of M.Sc. in Industrial Management}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+\cventry{\tr{Desde}{From} 2020}{\tr{Miembro del comité de Magíster en Ingeniería Industrial}{Member of the Committee of M.Sc. in Industrial Engineering}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
 
-\subsection{Graduate}
-\cventry{From \sep 2026}{Director of the Ph.D. in Industrial Engineering}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{From \sep 2026}{Director of the M.Sc. in Industrial Engineering}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{From 2025}{Member of the Committee of Ph.D. in Industrial Engineering}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{From 2025}{Member of the Committee of M.Sc. in Industrial Management}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
-\cventry{From 2020}{Member of the Committee of M.Sc. in Industrial Engineering}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
+% ----------------------------------------------------------------------------------
+\section{\tr{Preparación en docencia}{Teaching preparation}}
+\cventry{2021}{\tr{Diplomado en formación, aprendizaje y evaluación en educación superior}{Diploma in training, learning and evaluation in higher education}}{Universidad de Concepción.}{}{}{}
 
-
-\section{Teaching preparation}
-    \cventry{2021}{Diploma in training, learning and evaluation in higher education}{Universidad de Concepción.}{}{}{}
-}
-
-\short{
-}
-{
-\es{
-%%\newpage
-\section{Experiencia en docencia}
-  \subsection{Universidad de Concepción}
-  \subsection{Pregrado}
-    \cventry{2026}{Práctica Profesional}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{encargado como Profesor coordinador desde 2026-2.}{}
-    \cventry{2026}{Práctica Laboral}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{encargado como Profesor coordinador desde 2026-2.}{}
-    \cventry{2025}{Taller de Investigación}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{impartida como Profesor en 2025-2 y 2026-2.}{}
-    \cventry{2022}{Introducción a la Innovación en Ingeniería}{a varias Ingenierías Civiles}{Facultad de Ingeniería}{impartida como Profesor en 2022-2.}{}
-    \cventry{2020}{Programación Aplicada a la Ingeniería Industrial}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{impartida como Profesor durante ambos semestres desde 2020-2 al 2026-2 (impartido 13 veces).}{}
-    \cventry{2020}{Optimización I}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{impartida conjuntamente con la Prof. Rosa Medina durante los primeros semestres desde 2020 al 2026 (impartido 7 veces).}{}
-    \cventry{2020}{Optimización II}{Ingeniería Civil Industrial}{Departamento de Ingeniería Industrial}{impartida conjuntamente con la Prof. Rosa Medina durante los segundos semestres desde 2020 al 2026 (impartido 7 veces).}{}
-    
-  \subsection{Postgrado}  
-    \cventry{2024}{Tópicos en Optimización Combinatoria}{Doctorado y Magíster en Ciencias de la Computación}{Departamento de Ingeniería Informática y Ciencias de la Computación}{impartida como Profesor en 2024-2.}{}
-    \cventry{2024}{Optimización}{Diplomado en Inteligencia Artificial}{Departamento de Ingeniería Informática y Ciencias de la Computación}{impartida como Profesor en 2024-2.}{}  
-    \cventry{2020}{Algoritmos Modernos para Producción}{Doctorado y Magíster en Ingeniería Industrial}{Departamento de Ingeniería Industrial}{impartida conjuntamente con la Prof. Rosa Medina y Prof. Lorena Pradenas durante los segundos semestres desde 2020 al 2026 (impartido 7 veces).}{}
-    \cventry{2020}{Modelos Determinísticos en Investigación de Operaciones}{Doctorado y Magíster en Ingeniería Industrial}{Departamento de Ingeniería Industrial}{impartida conjuntamente con la Prof. Rosa Medina y la Prof. Lorena Pradenas durante los primeros semestres desde 2020 al 2026 (impartido 7 veces).}{}  
-
-  \subsection{Universidad de Santiago de Chile}
-    \cventry{2019}{Modelos y Algoritmos de Optimización}{Licenciatura en Ciencia de la Computación}{Departamento de Matemática y Ciencia de la Computación}{impartida como Profesor en 2019-1 y 2019-2.}{}
-    \cventry{2015}{Métodos de Programación}{Ingeniería Civil en Informática}{Departamento de Ingeniería en Informática}{impartida como Profesor en 2015-1.}{}
-    \cventry{2012}{Fundamentos de Computación y Programación}{A varias Ingenierías de Ejecución y Civil}{Facultad de Ingeniería}{impartida como Profesor en 2012-2, 2013-2, 2014-1, 2014-2, 2015-1 y 2019-1.}{}
-    \cventry{2012}{Computación Evolutiva}{Ingeniería Civil en Informática}{Departamento de Ingeniería Informática}{impartida como Ayudante en 2012-1 y 2012-2.}{}
-    \cventry{2010}{Sistemas de Información y Comunicación}{Ingeniería de Ejecución en Metalurgia}{Departamento de Ingeniería Metalúrgica}{impartida como Ayudante en 2010-1 y 2010-2.}{}
-  \subsection{Universidad Andrés Bello}
-    \cventry{2014}{Ingeniería de Software II}{Ingeniería Civil en Informática}{Facultad de Ingeniería}{impartida como Profesor en 2014-2.}{}
-    \cventry{2014}{Programación I}{Ingeniería en Computación e Informática}{Facultad de Ingeniería}{impartida como Profesor en 2014-1 y 2015-1.}{}
-    \cventry{2014}{Programación II}{Ingeniería en Computación e Informática}{Facultad de Ingeniería}{impartida como Profesor en 2014-2.}{}
-    \cventry{2013}{Análisis y Diseño de Algoritmos}{Ingeniería Civil en Informática}{Facultad de Ingeniería}{impartida como Profesor en 2013-2.}{}
-    \cventry{2013}{Fundamentos de Programación}{Ingeniería Civil Informática}{Facultad de Ingeniería}{impartida como Profesor en 2013-2 y 2014-2.}{}
-    \cventry{2013}{Algoritmos y Estructura de Datos}{Ingeniería Civil Informática}{Facultad de Ingeniería}{impartida como Profesor en 2013-1 y 2014-1.}{}
-    \cventry{2013}{Proyecto de Título I}{Ingeniería en Computación e Informática}{Facultad de Ingeniería}{impartida como Profesor en 2013-1, 2013-2, 2014-2 y 2015-1.}{}
-    \cventry{2013}{Proyecto de Título II}{Ingeniería en Computación e Informática}{Facultad de Ingeniería}{impartida como Profesor en 2013-1, 2013-2, 2014-1 y 2014-2.}{}
-    \cventry{2013}{Estructura de Datos}{Ingeniería en Computación e Informática}{Facultad de Ingeniería}{impartida como Profesor en 2013-1, 2014-1, 2014-2 y 2015-1.}{}
-    \cventry{2013}{Diseño de Algoritmos}{Ingeniería en Computación e Informática}{Facultad de Ingeniería}{impartida como Profesor en 2013-1, 2013-2, 2014-1 y 2015-1.}{}
-    \cventry{2013}{Metodología de Desarrollo de Software}{Ingeniería en Computación e Informática}{Facultad de Ingeniería}{impartida como Profesor en 2013-1.}{}
-    \cventry{2012}{Investigación de Operaciones}{Ingeniería en Computación e Informática}{Facultad de Ingeniería}{impartida como Profesor en 2012-2.}{}
-    \cventry{2012}{Metaheurísticas}{Ingeniería Civil en Informática}{Facultad de Ingeniería}{impartida como Profesor en 2012-2.}{}
-    \cventry{2012}{Tecnologías de la Información}{Ingeniería Civil Industrial}{Facultad de Ingeniería}{impartida como Profesor en 2012-2.}{}
-    \cventry{2011}{Investigación de Operaciones}{Ingeniería en Computación e Informática}{Facultad de Ingeniería}{impartida como Ayudante en 2011-2 y 2012-1.}{}
-
-}{
-%\newpage
-\section{Teaching experience}
+% ----------------------------------------------------------------------------------
+\short{}{ % no aparece en la versión corta
+\section{\tr{Experiencia en docencia}{Teaching experience}}
 \subsection{Universidad de Concepción}
-\subsection{Undergraduate}
-    \cventry{2026}{Professional Internship}{Industrial Engineering}{Departamento de Ingeniería Industrial}{serving as coordinating Professor from 2026-2.}{}
-    \cventry{2026}{Labor Internship}{Industrial Engineering}{Departamento de Ingeniería Industrial}{serving as coordinating Professor from 2026-2.}{}
-    \cventry{2025}{Research Workshop}{Industrial Engineering}{Departamento de Ingeniería Industrial}{given as Professor in 2025-2 and 2026-2.}{}
-    \cventry{2022}{Introduction to Engineering Innovation}{to several Engineering}{Facultad de Ingeniería}{given as Professor in 2022-2.}{}
-    \cventry{2020}{Programming Applied to Industrial Engineering}{Industrial Engineering}{Departamento de Ingeniería Industrial}{given as Professor during both semesters from 2020-2 to 2026-2 (taught 13 times)}{}
-    \cventry{2020}{Optimization I}{Industrial Engineering}{Departamento de Ingeniería Industrial}{given jointly with Prof. Rosa Medina during the first semesters from 2020 to 2026 (taught 7 times).}{}
-    \cventry{2020}{Optimization II}{Industrial Engineering}{Departamento de Ingeniería Industrial}{given jointly with Prof. Rosa Medina during the second semesters from 2020 to 2026 (taught 7 times).}{}
-    
-    \subsection{Graduate}
-    \cventry{2024}{Topics in Combinatorial Optimization}{Ph.D. and M.Sc. in Computer Science}{Departamento de Ingeniería Informática y Ciencias de la Computación}{given as Professor in 2024-2.}{}
-    \cventry{2024}{Optimization}{Diploma in Artificial Intelligence}{Departamento de Ingeniería Informática y Ciencias de la Computación}{given as Professor in 2024-2.}{}
-    \cventry{2020}{Modern Algorithms for Production}{Ph.D. and M.Sc. in Industrial Engineering}{Departamento de Ingeniería Industrial}{given jointly with Prof. Rosa Medina and Prof. Lorena Pradenas during the second semesters from 2020 to 2026 (taught 7 times).}{}
-    \cventry{2020}{Deterministic Models in Operations Research}{Ph.D. and M.Sc. in Industrial Engineering}{Departamento de Ingeniería Industrial}{given jointly with Prof. Rosa Medina and Prof. Lorena Pradenas during the first semesters from 2020 to 2026 (taught 7 times).}{}
+\subsection{\tr{Pregrado}{Undergraduate}}
+\cventry{2026}{\tr{Práctica Profesional}{Professional Internship}}{\tr{Ingeniería Civil Industrial}{Industrial Engineering}}{Departamento de Ingeniería Industrial}
+  {\tr{encargado como Profesor coordinador desde 2026-2.}{serving as coordinating Professor from 2026-2.}}{}
+\cventry{2026}{\tr{Práctica Laboral}{Labor Internship}}{\tr{Ingeniería Civil Industrial}{Industrial Engineering}}{Departamento de Ingeniería Industrial}
+  {\tr{encargado como Profesor coordinador desde 2026-2.}{serving as coordinating Professor from 2026-2.}}{}
+\cventry{2025}{\tr{Taller de Investigación}{Research Workshop}}{\tr{Ingeniería Civil Industrial}{Industrial Engineering}}{Departamento de Ingeniería Industrial}
+  {\tr{impartida como Profesor en 2025-2 y 2026-2.}{given as Professor in 2025-2 and 2026-2.}}{}
+\cventry{2022}{\tr{Introducción a la Innovación en Ingeniería}{Introduction to Engineering Innovation}}{\tr{a varias Ingenierías Civiles}{to several Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2022-2.}{given as Professor in 2022-2.}}{}
+\cventry{2020}{\tr{Programación Aplicada a la Ingeniería Industrial}{Programming Applied to Industrial Engineering}}{\tr{Ingeniería Civil Industrial}{Industrial Engineering}}{Departamento de Ingeniería Industrial}
+  {\tr{impartida como Profesor durante ambos semestres desde 2020-2 al 2026-2 (impartido 13 veces).}
+      {given as Professor during both semesters from 2020-2 to 2026-2 (taught 13 times)}}{}
+\cventry{2020}{\tr{Optimización I}{Optimization I}}{\tr{Ingeniería Civil Industrial}{Industrial Engineering}}{Departamento de Ingeniería Industrial}
+  {\tr{impartida conjuntamente con la Prof. Rosa Medina durante los primeros semestres desde 2020 al 2026 (impartido 7 veces).}
+      {given jointly with Prof. Rosa Medina during the first semesters from 2020 to 2026 (taught 7 times).}}{}
+\cventry{2020}{\tr{Optimización II}{Optimization II}}{\tr{Ingeniería Civil Industrial}{Industrial Engineering}}{Departamento de Ingeniería Industrial}
+  {\tr{impartida conjuntamente con la Prof. Rosa Medina durante los segundos semestres desde 2020 al 2026 (impartido 7 veces).}
+      {given jointly with Prof. Rosa Medina during the second semesters from 2020 to 2026 (taught 7 times).}}{}
 
-    \subsection{Universidad de Santiago de Chile}
-    \cventry{2019}{Models and Algorithms for Optimization}{B.Sc. in Computer Science}{Departamento de Matemática y Ciencia de la Computación}{given as Professor in 2019-1 and 2019-2.}{}
-    \cventry{2015}{Programming Methods}{Computer Science Engineering}{Departamento de Ingeniería en Informática}{given as Professor in 2015-1.}{}
-    \cventry{2012}{Computer Fundamentals and Programming}{to several Engineering}{Facultad de Ingeniería}{given as Professor in 2012-2, 2013-2, 2014-1, 2014-2, 2015-1, and 2019-1.}{}
-    \cventry{2012}{Evolutionary Computation}{Computer Science Engineering}{Departamento de Ingeniería Informática}{given as Teaching Assistant in 2012-1 and 2012-2.}{}
-    \cventry{2010}{Information and Communication Systems}{Metallurgical Engineering}{Departamento de Ingeniería Metalúrgica}{given as Teaching Assistant in 2010-1 and 2010-2.}{}
-    \subsection{Universidad Andrés Bello}
-    \cventry{2014}{Software Engineering II}{Computer Science Engineering}{Facultad de Ingeniería}{given as Professor in 2014-2.}{}
-    \cventry{2014}{Programming I}{Computer Science and Informatics Engineering}{Facultad de Ingeniería}{given as Professor in 2014-1 and 2015-1.}{}
-    \cventry{2014}{Programming II}{Computer Science and Informatics Engineering}{Facultad de Ingeniería}{given as Professor in 2014-2.}{}
-    \cventry{2013}{Analysis and Design of Algorithms}{Computer Science Engineering}{Facultad de Ingeniería}{given as Professor in 2013-2.}{}
-    \cventry{2013}{Programming Fundamentals}{Computer Science Engineering}{Facultad de Ingeniería}{given as Professor in 2013-2 and 2014-2.}{}
-    \cventry{2013}{Algorithms and Data Structures}{Computer Science Engineering}{Facultad de Ingeniería}{given as Professor in 2013-1 and 2014-1.}{}
-    \cventry{2013}{Degree Project I}{Computer Science and Informatics Engineering}{Facultad de Ingeniería}{given as Professor in 2013-1, 2013-2, 2014-2, and 2015-1.}{}
-    \cventry{2013}{Degree Project II}{Computer Science and Informatics Engineering}{Facultad de Ingeniería}{given as Professor in 2013-1, 2013-2, 2014-1, and 2014-2.}{}
-    \cventry{2013}{Data Structures}{Computer Science and Informatics Engineering}{Facultad de Ingeniería}{given as Professor in 2013-1, 2014-1, 2014-2, and 2015-1.}{}
-    \cventry{2013}{Algorithms Design}{Computer Science and Informatics Engineering}{Facultad de Ingeniería}{given as Professor in 2013-1, 2013-2, 2014-1, and 2015-1.}{}
-    \cventry{2013}{Software Development Methodologies}{Computer Science and Informatics Engineering}{Facultad de Ingeniería}{given as Professor in 2013-1.}{}
-    \cventry{2012}{Operations Research}{Computer Science and Informatics Engineering}{Facultad de Ingeniería}{given as Professor in 2012-2.}{}
-    \cventry{2012}{Metaheuristics}{Computer Science Engineering}{Facultad de Ingeniería}{given as Professor in 2012-2.}{}
-    \cventry{2012}{Information Technology}{Industrial Engineering}{Facultad de Ingeniería}{given as Professor in 2012-2.}{}
-    \cventry{2011}{Operations Research}{Computer Science and Informatics Engineering}{Facultad de Ingeniería}{given as Teaching Assistant in 2011-2 and 2012-1}{}
-}
-} %% end short
+\subsection{\tr{Postgrado}{Graduate}}
+\cventry{2024}{\tr{Tópicos en Optimización Combinatoria}{Topics in Combinatorial Optimization}}{\tr{Doctorado y Magíster en Ciencias de la Computación}{Ph.D. and M.Sc. in Computer Science}}{Departamento de Ingeniería Informática y Ciencias de la Computación}
+  {\tr{impartida como Profesor en 2024-2.}{given as Professor in 2024-2.}}{}
+\cventry{2024}{\tr{Optimización}{Optimization}}{\tr{Diplomado en Inteligencia Artificial}{Diploma in Artificial Intelligence}}{Departamento de Ingeniería Informática y Ciencias de la Computación}
+  {\tr{impartida como Profesor en 2024-2.}{given as Professor in 2024-2.}}{}
+\cventry{2020}{\tr{Algoritmos Modernos para Producción}{Modern Algorithms for Production}}{\tr{Doctorado y Magíster en Ingeniería Industrial}{Ph.D. and M.Sc. in Industrial Engineering}}{Departamento de Ingeniería Industrial}
+  {\tr{impartida conjuntamente con la Prof. Rosa Medina y Prof. Lorena Pradenas durante los segundos semestres desde 2020 al 2026 (impartido 7 veces).}
+      {given jointly with Prof. Rosa Medina and Prof. Lorena Pradenas during the second semesters from 2020 to 2026 (taught 7 times).}}{}
+\cventry{2020}{\tr{Modelos Determinísticos en Investigación de Operaciones}{Deterministic Models in Operations Research}}{\tr{Doctorado y Magíster en Ingeniería Industrial}{Ph.D. and M.Sc. in Industrial Engineering}}{Departamento de Ingeniería Industrial}
+  {\tr{impartida conjuntamente con la Prof. Rosa Medina y la Prof. Lorena Pradenas durante los primeros semestres desde 2020 al 2026 (impartido 7 veces).}
+      {given jointly with Prof. Rosa Medina and Prof. Lorena Pradenas during the first semesters from 2020 to 2026 (taught 7 times).}}{}
 
-%% Load supervision file
-\es{
-%\section{Memorias de título y tesis supervisadas}
+\subsection{Universidad de Santiago de Chile}
+\cventry{2019}{\tr{Modelos y Algoritmos de Optimización}{Models and Algorithms for Optimization}}{\tr{Licenciatura en Ciencia de la Computación}{B.Sc. in Computer Science}}{Departamento de Matemática y Ciencia de la Computación}
+  {\tr{impartida como Profesor en 2019-1 y 2019-2.}{given as Professor in 2019-1 and 2019-2.}}{}
+\cventry{2015}{\tr{Métodos de Programación}{Programming Methods}}{\tr{Ingeniería Civil en Informática}{Computer Science Engineering}}{Departamento de Ingeniería en Informática}
+  {\tr{impartida como Profesor en 2015-1.}{given as Professor in 2015-1.}}{}
+\cventry{2012}{\tr{Fundamentos de Computación y Programación}{Computer Fundamentals and Programming}}{\tr{A varias Ingenierías de Ejecución y Civil}{to several Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2012-2, 2013-2, 2014-1, 2014-2, 2015-1 y 2019-1.}{given as Professor in 2012-2, 2013-2, 2014-1, 2014-2, 2015-1, and 2019-1.}}{}
+\cventry{2012}{\tr{Computación Evolutiva}{Evolutionary Computation}}{\tr{Ingeniería Civil en Informática}{Computer Science Engineering}}{Departamento de Ingeniería Informática}
+  {\tr{impartida como Ayudante en 2012-1 y 2012-2.}{given as Teaching Assistant in 2012-1 and 2012-2.}}{}
+\cventry{2010}{\tr{Sistemas de Información y Comunicación}{Information and Communication Systems}}{\tr{Ingeniería de Ejecución en Metalurgia}{Metallurgical Engineering}}{Departamento de Ingeniería Metalúrgica}
+  {\tr{impartida como Ayudante en 2010-1 y 2010-2.}{given as Teaching Assistant in 2010-1 and 2010-2.}}{}
+
+\subsection{Universidad Andrés Bello}
+\cventry{2014}{\tr{Ingeniería de Software II}{Software Engineering II}}{\tr{Ingeniería Civil en Informática}{Computer Science Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2014-2.}{given as Professor in 2014-2.}}{}
+\cventry{2014}{\tr{Programación I}{Programming I}}{\tr{Ingeniería en Computación e Informática}{Computer Science and Informatics Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2014-1 y 2015-1.}{given as Professor in 2014-1 and 2015-1.}}{}
+\cventry{2014}{\tr{Programación II}{Programming II}}{\tr{Ingeniería en Computación e Informática}{Computer Science and Informatics Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2014-2.}{given as Professor in 2014-2.}}{}
+\cventry{2013}{\tr{Análisis y Diseño de Algoritmos}{Analysis and Design of Algorithms}}{\tr{Ingeniería Civil en Informática}{Computer Science Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2013-2.}{given as Professor in 2013-2.}}{}
+\cventry{2013}{\tr{Fundamentos de Programación}{Programming Fundamentals}}{\tr{Ingeniería Civil Informática}{Computer Science Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2013-2 y 2014-2.}{given as Professor in 2013-2 and 2014-2.}}{}
+\cventry{2013}{\tr{Algoritmos y Estructura de Datos}{Algorithms and Data Structures}}{\tr{Ingeniería Civil Informática}{Computer Science Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2013-1 y 2014-1.}{given as Professor in 2013-1 and 2014-1.}}{}
+\cventry{2013}{\tr{Proyecto de Título I}{Degree Project I}}{\tr{Ingeniería en Computación e Informática}{Computer Science and Informatics Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2013-1, 2013-2, 2014-2 y 2015-1.}{given as Professor in 2013-1, 2013-2, 2014-2, and 2015-1.}}{}
+\cventry{2013}{\tr{Proyecto de Título II}{Degree Project II}}{\tr{Ingeniería en Computación e Informática}{Computer Science and Informatics Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2013-1, 2013-2, 2014-1 y 2014-2.}{given as Professor in 2013-1, 2013-2, 2014-1, and 2014-2.}}{}
+\cventry{2013}{\tr{Estructura de Datos}{Data Structures}}{\tr{Ingeniería en Computación e Informática}{Computer Science and Informatics Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2013-1, 2014-1, 2014-2 y 2015-1.}{given as Professor in 2013-1, 2014-1, 2014-2, and 2015-1.}}{}
+\cventry{2013}{\tr{Diseño de Algoritmos}{Algorithms Design}}{\tr{Ingeniería en Computación e Informática}{Computer Science and Informatics Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2013-1, 2013-2, 2014-1 y 2015-1.}{given as Professor in 2013-1, 2013-2, 2014-1, and 2015-1.}}{}
+\cventry{2013}{\tr{Metodología de Desarrollo de Software}{Software Development Methodologies}}{\tr{Ingeniería en Computación e Informática}{Computer Science and Informatics Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2013-1.}{given as Professor in 2013-1.}}{}
+\cventry{2012}{\tr{Investigación de Operaciones}{Operations Research}}{\tr{Ingeniería en Computación e Informática}{Computer Science and Informatics Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2012-2.}{given as Professor in 2012-2.}}{}
+\cventry{2012}{\tr{Metaheurísticas}{Metaheuristics}}{\tr{Ingeniería Civil en Informática}{Computer Science Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2012-2.}{given as Professor in 2012-2.}}{}
+\cventry{2012}{\tr{Tecnologías de la Información}{Information Technology}}{\tr{Ingeniería Civil Industrial}{Industrial Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Profesor en 2012-2.}{given as Professor in 2012-2.}}{}
+\cventry{2011}{\tr{Investigación de Operaciones}{Operations Research}}{\tr{Ingeniería en Computación e Informática}{Computer Science and Informatics Engineering}}{Facultad de Ingeniería}
+  {\tr{impartida como Ayudante en 2011-2 y 2012-1.}{given as Teaching Assistant in 2011-2 and 2012-1}}{}
+} % fin \short
+
+% ----------------------------------------------------------------------------------
 \input{supervision.tex}
-%\section{Comisión evaluadora de memorias de título y tesis}
-%  \cventry{}{}{29 Memorias de título y 16 tesis de magíster.}{}{}{}
-}{
-%\section{Supervised final undergraduate projects and theses}
-\input{supervision.tex}
-%\section{Final undergraduate projects and theses assessment committee}
-%  \cventry{}{}{29 final undergraduate projects and 16 M.Sc. theses.}{}{}{}
-}
 
-\es{
-%%  \newpage
-  \section{Premios y reconocimientos}
-  \cventry{\nov 2015}{Beca Doctorado en el extranjero - Beca Chile
-    2015}{Comisión Nacional de Investigación Científica y Tecnológica
-    (CONICYT).}{}{}{Beca para realizar estudios conducentes a la obtención del
-    grado académico de Doctor en instituciones de excelencia en el exterior.}
-  \cventry{\jul 2013}{Google Scholars' Retreat}{Google.}{}{}{Como becario de
-    Google Latam me invitaron a la oficina de Google en Nueva York con otros
-    becarios de América Latina y EE.UU. para celebrar los logros, interactuar
-    con otros estudiosos, y escuchar charlas de los ingenieros de Google.}
-  \cventry{\mar 2013}{Google USACH Scholarship}{Google.}{}{}{Premiado con la
-    beca Google en el marco del convenio Google University Programs que busca
-    recompensar a estudiantes de diversos orígenes para incentivar la
-    excelencia en los estudios y promover que se conviertan en modelos de rol y
-    líderes activos en el campo de la ingeniería informática.}
-}{
-%%\newpage
-  \section{Honors and awards}
-  \cventry{\nov 2015}{Ph.D. scholarship abroad - Beca Chile 2015}{Comisión
-    Nacional de Investigación Científica y Tecnológica
-    (CONICYT).}{}{}{Scholarship for studying the academic degree of Doctor of institutions of excellence abroad.}
-  \cventry{\jul 2013}{Google Scholars' Retreat}{Google.}{}{}{As a Google Latam
-    scholarship recipient I was invited to a Google office in NYC with other
-    recipients from Latin America and USA to celebrate accomplishments,
-    interact with fellow scholars, and hear talks from Google engineers.}
-  \cventry{\mar 2013}{Google Latin America Scholarship}{Google.}{}{}{Scholarships awarded
-    based on the strength of academic background and demonstrated passion for
-    Computer Science.}
-}
-\short
-{
-}{
-\es{
-  \section{Asistencias a escuelas}
-  \cventry{\jan 2017}{Winter School on Network Optimization $6^{th}$ edition}{Centro de Matemática,
-    Aplicações Fundamentais e Investigação Operacional}{Faculdade de Ciências, Universidade de
-    Lisboa}{Estoril, Portugal.}{Conferencias de Ángel Corberán, Arie Koster, Gerhard Reinelt, Giovanni
-    Rinaldi y José Valério de Carvalho.}
+% ----------------------------------------------------------------------------------
+\section{\tr{Premios y reconocimientos}{Honors and awards}}
+\cventry{\nov 2015}{\tr{Beca Doctorado en el extranjero - Beca Chile 2015}{Ph.D. scholarship abroad - Beca Chile 2015}}
+  {Comisión Nacional de Investigación Científica y Tecnológica (CONICYT).}{}{}
+  {\tr{Beca para realizar estudios conducentes a la obtención del grado académico de Doctor en instituciones de excelencia en el exterior.}
+      {Scholarship for studying the academic degree of Doctor of institutions of excellence abroad.}}
+\cventry{\jul 2013}{Google Scholars' Retreat}{Google.}{}{}
+  {\tr{Como becario de Google Latam me invitaron a la oficina de Google en Nueva York con otros becarios de América Latina y EE.UU. para celebrar los logros, interactuar con otros estudiosos, y escuchar charlas de los ingenieros de Google.}
+      {As a Google Latam scholarship recipient I was invited to a Google office in NYC with other recipients from Latin America and USA to celebrate accomplishments, interact with fellow scholars, and hear talks from Google engineers.}}
+\cventry{\mar 2013}{\tr{Google USACH Scholarship}{Google Latin America Scholarship}}{Google.}{}{}
+  {\tr{Premiado con la beca Google en el marco del convenio Google University Programs que busca recompensar a estudiantes de diversos orígenes para incentivar la excelencia en los estudios y promover que se conviertan en modelos de rol y líderes activos en el campo de la ingeniería informática.}
+      {Scholarships awarded based on the strength of academic background and demonstrated passion for Computer Science.}}
 
-  \cventry{\aug 2016}{Prague Summer Schools on Discrete Mathematics}{Mathematical Institute of the
-    Czech Academy of Sciences and Computer Science Institute of Charles University}{}{Praga, República
-    Checa}{Conferencias de Ronald de Wolf y Samuel Fiorini.}
+% ----------------------------------------------------------------------------------
+\short{}{ % no aparece en la versión corta
+\section{\tr{Asistencias a escuelas}{Schools attended}}
+\cventry{\jan 2017}{Winter School on Network Optimization $6^{th}$ edition}{Centro de Matemática, Aplicações Fundamentais e Investigação Operacional}{Faculdade de Ciências, Universidade de Lisboa}{Estoril, Portugal.}
+  {\tr{Conferencias de}{Lectures by} Ángel Corberán, Arie Koster, Gerhard Reinelt, Giovanni Rinaldi \tr{y}{and} José Valério de Carvalho.}
 
-  \cventry{\jun 2016}{COST/MINO Ph.D. School on Advanced Optimization Methods 2016}{Istituto di Analisi
-    dei Sistemi ed Informatica ``A. Ruberti''}{Consiglio Nazionale delle Ricerche}{Roma,
-    Italia}{Conferencias de Santanu S. Dey, Jordi Castro, Antonio Frangioni y Veronica Piccialli.}
-}
-{
-  \section{Schools attended}
-  \cventry{\jan 2017}{Winter School on Network Optimization $6^{th}$ edition}{Centro de Matemática,
-    Aplicações Fundamentais e Investigação Operacional}{Faculdade de Ciências, Universidade de
-    Lisboa}{Estoril, Portugal.}{Lectures by Ángel Corberán, Arie Koster, Gerhard Reinelt, Giovanni
-    Rinaldi and José Valério de Carvalho.}
+\cventry{\aug 2016}{Prague Summer Schools on Discrete Mathematics}{Mathematical Institute of the Czech Academy of Sciences and Computer Science Institute of Charles University}{}{\tr{Praga, República Checa}{Prague, Czech Republic}}
+  {\tr{Conferencias de}{Lectures by} Ronald de Wolf \tr{y}{and} Samuel Fiorini.}
 
-  \cventry{\aug 2016}{Prague Summer Schools on Discrete Mathematics}{Mathematical Institute of the
-    Czech Academy of Sciences and Computer Science Institute of Charles University}{}{Prague, Czech
-    Republic}{Lectures by Ronald de Wolf and Samuel Fiorini.}
+\cventry{\jun 2016}{COST/MINO Ph.D. School on Advanced Optimization Methods 2016}{Istituto di Analisi dei Sistemi ed Informatica ``A. Ruberti''}{Consiglio Nazionale delle Ricerche}{Roma, \tr{Italia}{Italy}}
+  {\tr{Conferencias de}{Lectures by} Santanu S. Dey, Jordi Castro, Antonio Frangioni \tr{y}{and} Veronica Piccialli.}
 
-  \cventry{\jun 2016}{COST/MINO Ph.D. School on Advanced Optimization Methods 2016}{Istituto di Analisi
-    dei Sistemi ed Informatica ``A. Ruberti''}{Consiglio Nazionale delle Ricerche}{Roma,
-    Italy}{Lectures by Santanu S. Dey, Jordi Castro, Antonio Frangioni and Veronica Piccialli.}
-}
+% ----------------------------------------------------------------------------------
+\section{\tr{Posiciones de visitante}{Visiting positions}}
+\cventry{\dec 2018}{Universidad del Bío-Bío.}{}{}{}
+  {\tr{Investigador Visitante en el Departamento de Ingeniería Industrial. Trabajando con Rodrigo Linfati.}
+      {Visiting Researcher at the Department of Industrial Engineering. Working with Rodrigo Linfati.}}
 
-\es
-{
-  \section{Posiciones de visitante}
-  \cventry{\dec 2018}{Universidad del Bío-Bío.}{}{}{}{Investigador Visitante en el Departamento de
-    Ingeniería Industrial. Trabajando con Rodrigo Linfati.}
-}
-{
-  \section{Visiting positions}
-  \cventry{\dec 2018}{Universidad del Bío-Bío.}{}{}{}{Visiting Researcher at the Department of
-    Industrial Engineering. Working with Rodrigo Linfati.}
-}
+% ----------------------------------------------------------------------------------
+\section{\tr{Charlas invitadas}{Invited talks}}
+\cventry{\jan 2022}{\tr{``¿Cómo las matemáticas mejoran nuestra vida?: Optimizando la realidad''.}{``How does mathematics improve our lives?: Optimizing reality''.}}{}{}{}{Explora RM Sur Oriente.}
+\cventry{\dec 2018}{``Algorithms for Variants of Routing Problems''.}{}{}{}
+  {Universidad de Santiago de Chile, \tr{Departamento de Matemática y Ciencia de la Computación.}{Department of Mathematics and Computer Science.}}
 
-\es
-{
-  \section{Charlas invitadas}
-  \cventry{\jan 2022}{``¿Cómo las matemáticas mejoran nuestra vida?: Optimizando la realidad''.}{}{}{}{Explora RM Sur Oriente.}
-  \cventry{\dec 2018}{``Algorithms for Variants of Routing Problems''.}{}{}{}{Universidad de
-    Santiago de Chile, Departamento de Matemática y Ciencia de la Computación.}
-}
-{
-  \section{Invited talks}
-  \cventry{\jan 2022}{``How does mathematics improve our lives?: Optimizing reality''.}{}{}{}{Explora RM Sur Oriente.}
-  \cventry{\dec 2018}{``Algorithms for Variants of Routing Problems''.}{}{}{}{Universidad de
-    Santiago de Chile, Department of Mathematics and Computer Science.}
-}
+% ----------------------------------------------------------------------------------
+\section{\tr{Miembro de comités}{Academic duties}}
+\cventry{2020}{\tr{Miembro del comité Científico.}{Member of the Scientific Committee.}}{}{}{}{International Conference of Production Research, ICPR - Americas 2020, Bahía Blanca, Argentina.}
+\cventry{2018}{\tr{Miembro del comité de Organización.}{Member of the Organizing Committee.}}{}{}{}{EURO/ALIO International Conference 2018 on Applied Combinatorial Optimization, Bologna, \tr{Italia}{Italy}.}
 
-\es
-{
-  \section{Miembro de comités}
-  \cventry{2020}{Miembro del comité Científico.}{}{}{}{International Conference of Production Research, ICPR - Americas 2020, Bahía Blanca, Argentina.}
-  \cventry{2018}{Miembro del comité de Organización.}{}{}{}{EURO/ALIO International Conference 2018 on Applied Combinatorial Optimization, Bologna,
-  Italia.}
-}
-{
-  \section{Academic duties}
-  \cventry{2020}{Member of the Scientific Committee.}{}{}{}{International Conference of Production Research, ICPR - Americas 2020, Bahía Blanca, Argentina.}
-  \cventry{2018}{Member of the Organizing Committee.}{}{}{}{EURO/ALIO International Conference 2018 on Applied Combinatorial Optimization, Bologna,
-  Italy.}
-}
+% ----------------------------------------------------------------------------------
+\section{\tr{Afiliaciones}{Affiliations}}
+\cventry{\jan 2025 -- \tr{a la fecha}{Present}}{Society for Industrial and Applied Mathematics (SIAM)}{\tr{Sociedad de Matemáticas Aplicadas e Industriales}{The world's largest scientific society devoted to applied mathematics}}{\tr{Miembro.}{Member.}}{}{}
+\cventry{\jul 2023 -- \tr{a la fecha}{Present}}{Association for Computing Machinery (ACM)}{\tr{Sociedad de computación más grande del mundo}{The world's largest computing society}}{\tr{Miembro.}{Member.}}{}{}
+\cventry{\mar 2012 -- \tr{a la fecha}{Present}}{Instituto Chileno de Investigación de Operaciones (ICHIO)}{\tr{Sociedad Chilena de Investigación Operativa}{Chilean Operations Research Society}}{\tr{Miembro.}{Member.}}{}{}
+\cventry{\sep 2016 -- \dec 2018}{Associazione Italiana di Ricerca Operativa (AIRO)}{\tr{Sociedad Italiana de Investigación Operativa}{Italian Operations Research Society}}{\tr{Miembro.}{Member.}}{}{}
+\cventry{\aug 2008 -- \mar 2015}{POS RIZOMA COMERCIO}{\tr{Proyecto de Software Libre}{Project of Free Software}}{\tr{Software de Gestión de Pymes}{SMEs Management Software}}{\tr{Desarrollador.}{Developer.}}{}
+} % fin \short
 
-\es{
-%\newpage
-  \section{Afiliaciones}
-  \cventry{\jan 2025 -- a la fecha}{Society for Industrial and Applied Mathematics (SIAM)}{Sociedad de Matemáticas Aplicadas e Industriales}{Miembro.}{}{}
-  \cventry{\jul 2023 -- a la fecha}{Association for Computing Machinery (ACM)}{Sociedad de computación más grande del mundo}{Miembro.}{}{}
-  \cventry{\mar 2012 -- a la fecha}{Instituto Chileno de Investigación de Operaciones (ICHIO)}{Sociedad Chilena de Investigación Operativa}{Miembro.}{}{}
-  \cventry{\sep 2016 -- \dec 2018}{Associazione Italiana di Ricerca Operativa (AIRO)}{Sociedad Italiana de Investigación Operativa}{Miembro.}{}{}
-  \cventry{\aug 2008 -- \mar 2015}{POS RIZOMA COMERCIO}{Proyecto de Software Libre}{Software de Gestión de Pymes}{Desarrollador.}{}
-}
-{
-%%\newpage
-  \section{Affiliations}
-  \cventry{\jan 2025 -- Present}{Society for Industrial and Applied Mathematics (SIAM)}{The world's largest scientific society devoted to applied mathematics}{Member.}{}{}
-  \cventry{\jul 2023 -- Present}{Association for Computing Machinery (ACM)}{The world's largest computing society}{Member.}{}{}
-  \cventry{\mar 2012 -- Present}{Instituto Chileno de Investigación de Operaciones (ICHIO)}{Chilean Operations Research Society}{Member.}{}{}
-  \cventry{\sep 2016 -- \dec 2018}{Associazione Italiana di Ricerca Operativa (AIRO)}{Italian Operations Research Society}{Member.}{}{}
-  \cventry{\aug 2008 -- \mar 2015}{POS RIZOMA COMERCIO}{Project of Free Software}{SMEs Management Software}{Developer.}{}
-}
-}
+% ----------------------------------------------------------------------------------
+\section{\tr{Conocimientos computacionales}{Computer skills}}
+\cvitem{\tr{Programación}{Programming}}{C/C++, Java, Python, Julia, HTML, PHP, JSP, Bash, Perl, Ruby \tr{y}{and} Javascript.}
+\cvitem{\tr{Bibliotecas}{Libraries}}{GTK, MPI, OpenMP, Django \tr{y}{and} Pthreads.}
+\cvitem{\tr{Software Científico}{Scientific Software}}{LaTeX, Matlab, Octave, Maple, R, Gurobi, Cplex \tr{y}{and} AMPL.}
 
-\newcommand{\programming}[1]{C/C++, Java, Python, Julia, HTML, PHP, JSP, Bash, Perl, Ruby {#1} Javascript.}
-\newcommand{\software}[1]{LaTeX, Matlab, Octave, Maple, R, Gurobi, Cplex {#1} AMPL.}
-\newcommand{\library}[1]{GTK, MPI, OpenMP, Django {#1} Pthreads.}
-\es
-{
-  %% \newpage
-  \section{Conocimientos computacionales}
-  \cvitem{Programación}{\programming{y}}
-  \cvitem{Bibliotecas}{\library{y}}
-  \cvitem{Software Científico}{\software{y}}
-  %% \cvitem{Ofimática}{OpenOffice/LibreOffice/Microsoft Office.}
-  %% \cvitem{Bases de Datos}{PostgresSQL, Mysql, Sqlite y Oracle.}
-}
-{
- %% \newpage
-  \section{Computer skills}
-  \cvitem{Programming}{\programming{and}}
-  \cvitem{Libraries}{\library{and}}
-  \cvitem{Scientific Software}{\software{and}}
-  %% \cvitem{Office suite}{OpenOffice/LibreOffice/Microsoft Office.}
-  %% \cvitem{Database}{PostgresSQL, Mysql, Sqlite and Oracle.}
-}
-\es{
-  \section{Idiomas}
-  \cventry{Español}{Lengua materna}{}{}{}{}
-  \cventry{Inglés}{Bueno}{}{}{}{}
-  \cventry{Italiano}{Bueno}{}{}{}{}
-}
-{
-  \section{Languages}
-  \cventry{Spanish}{Mother tongue}{}{}{}{}
-  \cventry{English}{Good}{}{}{}{}
-  \cventry{Italian}{Good}{}{}{}{}
-}
+% ----------------------------------------------------------------------------------
+\section{\tr{Idiomas}{Languages}}
+\cventry{\tr{Español}{Spanish}}{\tr{Lengua materna}{Mother tongue}}{}{}{}{}
+\cventry{\tr{Inglés}{English}}{\tr{Bueno}{Good}}{}{}{}{}
+\cventry{\tr{Italiano}{Italian}}{\tr{Bueno}{Good}}{}{}{}{}
 
-
-%% Load reviews file
+% ----------------------------------------------------------------------------------
 \input{reviews.tex}
-
-%% Load metrics file
 \input{metrics.tex}
-
-%% Load papers file
 \input{papers.tex}
-
 
 \end{document}

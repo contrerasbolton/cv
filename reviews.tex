@@ -139,21 +139,10 @@
 %\newcommand{\journals}[1]{}
 \newcommand{\conferences}[1]{\CHCON{} (\chcon) {#1} \ICPR{} (\icpr).}
 
-\newcommand{\projectsEn}[1]{\FIen{} (\FondecytINI).}
-\newcommand{\projectsEs}[1]{\FIes{} (\FondecytINI).}
+\newcommand{\projects}{\tr{\FIes}{\FIen}{} (\FondecytINI).}
 
 
-\es {
-%% \newpage
-   \section{Actividades de revisión}
-   \cvitem{Artículos de revistas\\\SumPaper ~revisados}{\journals{y}}
-   %\cvitem{}{\journalss{y}}
-   \cvitem{Artículos de conferencias\\\SumConference ~revisados}{\conferences{y}}
-   \cvitem{Propuestas de investigación\\\SumProject ~revisadas}{\projectsEs{y}}
-}{
-   \section{Peer review activities}
-   \cvitem{Journal articles\\\SumPaper ~reviews}{\journals{and}}
-   %\cvitem{}{\journalss{and}}
-   \cvitem{Conference articles\\\SumConference ~reviews}{\conferences{and}}
-   \cvitem{Grant proposal\\\SumProject ~reviews}{\projectsEn{and}}
-}
+\section{\tr{Actividades de revisión}{Peer review activities}}
+\cvitem{\tr{Artículos de revistas}{Journal articles}\\\SumPaper ~\tr{revisados}{reviews}}{\journals{\tr{y}{and}}}
+\cvitem{\tr{Artículos de conferencias}{Conference articles}\\\SumConference ~\tr{revisados}{reviews}}{\conferences{\tr{y}{and}}}
+\cvitem{\tr{Propuestas de investigación}{Grant proposal}\\\SumProject ~\tr{revisadas}{reviews}}{\projects}

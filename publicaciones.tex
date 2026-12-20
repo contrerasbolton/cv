@@ -7,41 +7,28 @@
 \documentclass[11pt,a4paper]{moderncv}
 \input{preamble.tex}
 
-\es{
-  \newcites{Sometido,Revista,Libro,Proceeding,Conferencia}{{Artículos sometidos en revistas científicas (bajo revisión)},{Artículos en revistas científicas},{Capítulos de libros},{Conferencias indexadas},{Otras conferencias y charlas internacionales}}
-}
-{
-  \newcites{Sometido,Revista,Libro,Proceeding,Conferencia}{{Journal submitted articles (under revision)},{Journal articles},{Books chapters},{Proceedings of indexed conferences},{Other international conferences and talks}}
-}
-\es{
-%% \section{Publicaciones}
+\newcites{Sometido,Revista,Libro,Proceeding,Conferencia}{%
+  {\tr{Artículos sometidos en revistas científicas (bajo revisión)}{Journal submitted articles (under revision)}},%
+  {\tr{Artículos en revistas científicas}{Journal articles}},%
+  {\tr{Capítulos de libros}{Books chapters}},%
+  {\tr{Conferencias indexadas}{Proceedings of indexed conferences}},%
+  {\tr{Otras conferencias y charlas internacionales}{Other international conferences and talks}}}
+
 \firstname{}
-\familyname{Publicaciones$\qquad\qquad$}
-}
-{
-\firstname{}
-\familyname{Publications$\qquad\qquad$}
-}
+\familyname{\tr{Publicaciones}{Publications}$\qquad\qquad$}
+
 % ----------------------------------------------------------------------------------
 % content
 % ----------------------------------------------------------------------------------
 \begin{document}
 \maketitle
-\es {
-  \section{Información de contacto}
-  \textbf{Carlos Contreras Bolton}\\
-  \textbf{Profesor Asistente}\\
-  Departamento de Ingeniería Industrial\\%\footnotemark[1]\\
-  Universidad de Concepción\\
-  \AddressOfficial
-}{
-  \section{Contact information}
-  \textbf{Carlos Contreras Bolton}\\
-  \textbf{Assistant Professor}\\
-  Departamento de Ingeniería Industrial \\%\footnotemark[1]\\
-  Universidad de Concepción\\
-  \AddressOfficial
-}
+
+\section{\tr{Información de contacto}{Contact information}}
+\textbf{Carlos Contreras Bolton}\\
+\textbf{\tr{Profesor Asistente}{Assistant Professor}}\\
+Departamento de Ingeniería Industrial\\
+Universidad de Concepción\\
+\AddressOfficial
 
 %% Load reviews file
 \input{reviews.tex}
