@@ -1,36 +1,18 @@
-%% Metrics
+%% Métricas de publicación (los valores están en citations.txt)
 {
-\newread\file
-\openin\file=citations.txt
-\endlinechar-1%<- this removes the space at the end of each read line
-\read\file to\totalGoogle
-\read\file to\fiveYearsGoogle
-\read\file to\citationGoogle
-\read\file to\HindexGoogle
-\read\file to\totalWOS
-\read\file to\fiveYearsWOS
-\read\file to\citationWOS
-\read\file to\HindexWOS
-\read\file to\totalScopus
-\read\file to\fiveYearsScopus
-\read\file to\citationScopus
-\read\file to\HindexScopus
-\read\file to\totalRG
-\read\file to\fiveYearsRG
-\read\file to\citationRG
-\read\file to\HindexRG
-\closein\file
-%% \endgroup
-% \metrics{artículos}{citas}{índice h}{artículos en 5 años}
-\newcommand{\metrics}[4]{\tr{artículos (#1), citas (#2), índice h (#3), artículos en 5 años (#4).}
-                            {articles (#1), citations (#2), h-index (#3), articles in 5-years (#4).}}
+% \metricsrow{ícono}{nombre con enlace}{fuente en citations.txt}
+\newcommand{\metricsrow}[3]{#1 & #2 & \metric{#3.articles} & \metric{#3.citations} & \metric{#3.hindex} & \metric{#3.articles5}\\}
+\needspace{9\baselineskip}% título y tabla en la misma página
 \section{\tr{Métricas de publicación}{Publication metrics}}
-\cvitem{\aiGoogleScholar}{\myurls{\urlScholar}{Google Scholar}
-  ~\metrics{\totalGoogle}{\citationGoogle}{\HindexGoogle}{\fiveYearsGoogle}}
-\cvitem{\aiClarivate}{\myurls{\urlClarivate}{Clarivate}--\myurls{\urlWOS}{WOS}
-  ~\metrics{\totalWOS}{\citationWOS}{\HindexWOS}{\fiveYearsWOS}}
-\cvitem{\aiScopusSquare}{\myurls{\urlScopus}{Scopus}
-  \tr{~~~~~~~~~~~~}{~~~~~~~~~~~}\metrics{\totalScopus}{\citationScopus}{\HindexScopus}{\fiveYearsScopus}}
-\cvitem{\aiResearchGate}{\myurls{\urlResearchGate}{ResearchGate}
-  \tr{~~~}{~~}\metrics{\totalRG}{\citationRG}{\HindexRG}{\fiveYearsRG}}
+\cvitem{}{%
+  \begin{tabular}{@{}c@{\hspace{0.6em}}l*{4}{@{\hspace{1.5em}}c}@{}}
+    \toprule
+    & \tr{Fuente}{Source} & \tr{Artículos}{Articles} & \tr{Citas}{Citations} & \tr{Índice h}{h-index} & \tr{Artículos en 5 años}{Articles in 5 years}\\
+    \midrule
+    \metricsrow{\aiGoogleScholar}{\myurls{\urlScholar}{Google Scholar}}{google}
+    \metricsrow{\aiClarivate}{\myurls{\urlClarivate}{Clarivate}--\myurls{\urlWOS}{WOS}}{wos}
+    \metricsrow{\aiScopusSquare}{\myurls{\urlScopus}{Scopus}}{scopus}
+    \metricsrow{\aiResearchGate}{\myurls{\urlResearchGate}{ResearchGate}}{researchgate}
+    \bottomrule
+  \end{tabular}}
 }

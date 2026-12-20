@@ -81,6 +81,8 @@
 \usepackage{footmisc}
 \usepackage{academicons}
 \usepackage{ifthen}
+\usepackage{booktabs}   % líneas de tabla modernas (\toprule, \midrule, \bottomrule)
+\usepackage{needspace}  % \needspace: mantiene un título junto a lo que sigue
 % fontawesome5 ya lo carga moderncv (no cargar fontawesome v4: son incompatibles)
 
 % Comandos antiguos de fuente ({\bf ...}), aún usados en los .bib
@@ -185,5 +187,67 @@
       }
     \seq_set_map:NNn \l__cv_review_text_seq \l__cv_review_items_seq { \__cv_review_item:nn ##1 }
     \seq_use:Nnnn \l__cv_review_text_seq { ~#2~ } { ,~ } { ~#2~ } .
+  }
+\ExplSyntaxOff
+
+% ----------------------------------------------------------------------------------
+% Métricas de publicación: citations.txt viene exportado de otro sistema, con un
+% número por línea, en este orden fijo:
+%   Google Scholar: artículos, artículos en 5 años, citas, índice h
+%   WoS, Scopus y ResearchGate: lo mismo, en ese orden
+% \metric{google.citations} entrega el valor (?? si falta). Si el archivo no tiene
+% exactamente 16 números, la compilación avisa en el log.
+% ----------------------------------------------------------------------------------
+\ExplSyntaxOn
+\prop_new:N \g__cv_metric_prop
+\ior_new:N \g__cv_metric_ior
+\seq_new:N \l__cv_metric_keys_seq
+\seq_new:N \l__cv_metric_values_seq
+\cs_generate_variant:Nn \prop_gput:Nnn { Nne }
+\cs_generate_variant:Nn \seq_put_right:Nn { Ne }
+\cs_generate_variant:Nn \msg_warning:nnnn { nnee }
+\seq_set_from_clist:Nn \l__cv_metric_keys_seq
+  {
+    google.articles, google.articles5, google.citations, google.hindex,
+    wos.articles, wos.articles5, wos.citations, wos.hindex,
+    scopus.articles, scopus.articles5, scopus.citations, scopus.hindex,
+    researchgate.articles, researchgate.articles5, researchgate.citations, researchgate.hindex
+  }
+\msg_new:nnn { cv } { metrics-count }
+  { citations.txt~tiene~#1~números;~se~esperaban~#2.~Revisa~el~archivo~exportado. }
+\msg_new:nnn { cv } { metrics-nan }
+  { citations.txt,~línea~#1:~'#2'~no~es~un~número. }
+\msg_new:nnn { cv } { missing-metric } { Falta~la~métrica~'#1'~en~citations.txt }
+\int_new:N \l__cv_metric_line_int
+\ior_open:Nn \g__cv_metric_ior { citations.txt }
+\ior_str_map_inline:Nn \g__cv_metric_ior
+  {
+    \int_incr:N \l__cv_metric_line_int
+    \tl_if_blank:nF {#1}
+      {
+        \regex_match:nnF { \A \s* \d+ \s* \Z } {#1}
+          { \msg_warning:nnee { cv } { metrics-nan } { \int_use:N \l__cv_metric_line_int } {#1} }
+        \seq_put_right:Ne \l__cv_metric_values_seq { \tl_trim_spaces:n {#1} }
+      }
+  }
+\ior_close:N \g__cv_metric_ior
+\int_compare:nNnF { \seq_count:N \l__cv_metric_values_seq } = { \seq_count:N \l__cv_metric_keys_seq }
+  {
+    \msg_warning:nnee { cv } { metrics-count }
+      { \seq_count:N \l__cv_metric_values_seq } { \seq_count:N \l__cv_metric_keys_seq }
+  }
+\seq_map_indexed_inline:Nn \l__cv_metric_keys_seq
+  {
+    \int_compare:nNnT {#1} > { \seq_count:N \l__cv_metric_values_seq } { \seq_map_break: }
+    \prop_gput:Nne \g__cv_metric_prop {#2} { \seq_item:Nn \l__cv_metric_values_seq {#1} }
+  }
+\NewDocumentCommand \metric { m }
+  {
+    \prop_get:NnNF \g__cv_metric_prop {#1} \l_tmpa_tl
+      {
+        \msg_warning:nnn { cv } { missing-metric } {#1}
+        \tl_set:Nn \l_tmpa_tl { ?? }
+      }
+    \tl_use:N \l_tmpa_tl
   }
 \ExplSyntaxOff
