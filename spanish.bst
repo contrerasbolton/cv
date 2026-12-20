@@ -376,6 +376,8 @@ MACRO {ischia} {"Ischia, Italia"}
 
 MACRO {copenhagen} {"Copenhague, Dinamarca"}
 
+MACRO {prague} {"Praga, República Checa"}
+
 %% Status
 
 MACRO {submitted} {"bajo revisión"}
@@ -389,6 +391,8 @@ MACRO {press} {"en prensa"}
 MACRO {ICI-UDEC} {"Ingeniería Civil Industrial, Universidad de Concepción"}
 
 MACRO {MII-UDEC} {"Magíster en Ingeniería Industrial, Universidad de Concepción"}
+
+MACRO {MCC-UDEC} {"Magíster en Ciencias de la Computación, Universidad de Concepción"}
 
 MACRO {MIINF-USACH} {"Magíster en Ingeniería Informática, Universidad de Santiago de Chile"} 
 
@@ -409,6 +413,14 @@ MACRO {coAdvisorJO-MR-SA}{"co-guíada con José Oliveros, Manuel Rengifo y Sebas
 MACRO {coAdvisorJCC}{"co-guíada con Juan Carlos Caro"}
 
 MACRO {coAdvisorRM}{"co-guíada con Rosa Medina"}
+
+MACRO {coAdvisorMP}{"co-guíada con Marcela Parada"}
+
+MACRO {coAdvisorSR}{"co-guíada con Sebastián Rodríguez"}
+
+MACRO {coAdvisorLV}{"co-guíada con Luis Vergara"}
+
+MACRO {coAdvisorLG}{"co-guíada con Lisdelys González"}
 
 %% B.Sc.
 
@@ -462,6 +474,28 @@ MACRO {BSC24}{"Un algoritmo heurístico generado automáticamente para el variab
 
 MACRO {BSC25}{"Un algoritmo basado en machine learning para el problema de la mochila multidimensional"}
 
+MACRO {BSC26}{"Optimización de la planificación táctica de la producción en CMPC Maderas"}
+
+MACRO {BSC27}{"Brecha salarial de género en Chile: Regresión lineal versus regresión simbólica"}
+
+MACRO {BSC28}{"Valor estadístico de la vida: Regresión lineal versus regresión simbólica"}
+
+MACRO {BSC29}{"Edad de jubilación en Chile: Regresión lineal versus regresión simbólica"}
+
+MACRO {BSC30}{"Optimización del flujo de rollizos para la mejora en la homogeneidad de la astilla en la planta de celulosa Arauco, Complejo Horcones"}
+
+MACRO {BSC31}{"Una metaheurística para el problema del vendedor viajero consistente"}
+
+MACRO {BSC32}{"Diseño e implementación de herramientas analíticas y de inteligencia artificial para la gestión eficiente y la mejora de procesos del área de abastecimiento de Nutrisco S.A."}
+
+MACRO {BSC33}{"Gestión operativa de una red logística multipunto de suministro de agua desalinizada con apoyo de energía solar fotovoltaica bajo el enfoque Demand-Side Management en el Valle de Copiapó, Región de Atacama"}
+
+MACRO {BSC34}{"Un sistema de asistencia inteligente para el Customer Support Center de IKEA Latinoamérica"}
+
+MACRO {BSC35}{"Modelos de machine learning aplicados al proceso foto-Fenton asistido por UVA-LED"}
+
+MACRO {BSC36}{"Modelo de gestión basado en optimización para la operación de una red multifuente de suministro de agua desalinizada bajo el enfoque Demand-Side Management"}
+
 %% M.Sc.
 
 MACRO {MSC1}{"Una metaheurística para el problema del vendedor viajero doble con restricciones de cargas parciales, el último en entrar es el primero en salir"}
@@ -473,6 +507,14 @@ MACRO {MSC3}{"Generación automática de algoritmos para el problema del vendedo
 MACRO {MSC4}{"Una matheurística para el problema del vendedor viajero con múltiples drones"}
 
 MACRO {MSC5}{"Un enfoque exacto para el problema del vendedor viajero con tiempos de trabajo"}
+
+MACRO {MSC6}{"Generación automática de una metaheurística para el problema de asignación de cirugías electivas considerando afinidad y preferencias en el equipo quirúrgico"}
+
+MACRO {MSC7}{"Modelos y algoritmos para el moving firefighter problem"}
+
+MACRO {MSC8}{"Una optimización integrada de la producción de madera aserrada y el mantenimiento de los equipos críticos"}
+
+MACRO {MSC9}{"Multiobjective metaheuristics for the support vector machine with feature selection"}
 
 %% Journals
 
@@ -490,6 +532,10 @@ MACRO {esmq} {"\myurls{https://www.tandfonline.com/journals/resm20}{European Spo
 MACRO {eaai} {"\myurls{https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence}{Engineering Applications of Artificial Intelligence}"}
 MACRO {kbs} {"\myurls{https://www.sciencedirect.com/journal/knowledge-based-systems}{Knowledge-Based Systems}"}
 MACRO {access} {"\myurls{https://ieeeaccess.ieee.org}{IEEE Access}"}
+MACRO {fsmj} {"\myurls{https://link.springer.com/journal/10696}{Flexible Services and Manufacturing Journal}"}
+MACRO {anor} {"\myurls{https://link.springer.com/journal/10479}{Annals of Operations Research}"}
+MACRO {orij} {"\myurls{https://link.springer.com/journal/12351}{Operational Research}"}
+MACRO {ijpr} {"\myurls{tandfonline.com/journals/tprs20}{International Journal of Production Research}"}
 
 FUNCTION {bibinfo.check}
 { swap$

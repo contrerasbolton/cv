@@ -1,0 +1,15 @@
+# Archivos auxiliares de LaTeX/BibTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*~
+
+# PDFs generados y respaldos
+*.pdf
+old_files/
+pdfs/
