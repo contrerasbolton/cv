@@ -251,3 +251,30 @@
     \tl_use:N \l_tmpa_tl
   }
 \ExplSyntaxOff
+
+% ----------------------------------------------------------------------------------
+% \bibentrycount{archivo}{\macro}: cuenta las entradas de archivo.bib (@misc,
+% @mastersthesis, ...; no cuenta @STRING, @PREAMBLE ni @COMMENT) y guarda el
+% número en \macro. Se usa en supervision.tex para las tesis finalizadas.
+% ----------------------------------------------------------------------------------
+\ExplSyntaxOn
+\ior_new:N \g__cv_bib_ior
+\int_new:N \l__cv_bib_count_int
+\seq_new:N \l__cv_bib_match_seq
+\NewDocumentCommand \bibentrycount { m m }
+  {
+    \int_zero:N \l__cv_bib_count_int
+    \ior_open:Nn \g__cv_bib_ior { #1.bib }
+    \ior_str_map_inline:Nn \g__cv_bib_ior
+      {
+        \regex_extract_once:nnNT { \A \s* @ \s* ([A-Za-z]+) } {##1} \l__cv_bib_match_seq
+          {
+            \str_case_e:nnF { \str_lowercase:f { \seq_item:Nn \l__cv_bib_match_seq { 2 } } }
+              { { string } { } { preamble } { } { comment } { } }
+              { \int_incr:N \l__cv_bib_count_int }
+          }
+      }
+    \ior_close:N \g__cv_bib_ior
+    \tl_gset:Ne #2 { \int_use:N \l__cv_bib_count_int }
+  }
+\ExplSyntaxOff

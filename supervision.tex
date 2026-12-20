@@ -1,26 +1,36 @@
 {
-\def\thing{0}
+%% Tesis finalizadas: se cuentan solas desde los .bib (una entrada por tesis)
+\bibentrycount{supervisorPregrado}{\PTf}   %% Memorias de título finalizadas
+\bibentrycount{supervisorMaster}{\MTf}     %% Tesis de magíster finalizadas
+\bibentrycount{supervisorDoctorado}{\DTf}  %% Tesis de doctorado finalizadas
 
-  \newcommand{\PTp}{5}  %% Memorias de título en progreso
-  \newcommand{\PTf}{36} %% Memorias de título finalizadas
-  \newcommand{\MTp}{3}  %% Tesis de magíster en progreso
-  \newcommand{\MTf}{9}  %% Tesis de magíster finalizadas
-  \newcommand{\cMTf}{0} %% Tesis de co-guía magíster finalizadas
-  \newcommand{\DTp}{3}  %% Tesis de doctorado en progreso
-  \newcommand{\DTf}{0}  %% Tesis de doctorado finalizadas
-  \newcommand{\cDTp}{0} %% Tesis de co-guía doctorado en progreso
-  
-  \newcommand{\MTr}{52} %% Memorias de título revisadas
-  \newcommand{\TMr}{24} %% Tesis de magíster revisadas
-  \newcommand{\TDr}{2} %% Tesis de doctorado revisadas
+%% En progreso y comisiones: actualizar a mano
+\newcommand{\PTp}{5}  %% Memorias de título en progreso
+\newcommand{\MTp}{3}  %% Tesis de magíster en progreso
+\newcommand{\DTp}{3}  %% Tesis de doctorado en progreso
 
+\newcommand{\MTr}{52} %% Memorias de título revisadas
+\newcommand{\TMr}{24} %% Tesis de magíster revisadas
+\newcommand{\TDr}{2}  %% Tesis de doctorado revisadas
 
 % \nstudents{cantidad}{nivel en español}{nivel en inglés}: "3 estudiantes de magíster" / "3 M.Sc. students"
 \newcommand{\nstudents}[3]{\tr{#1 \ifthenelse{\equal{#1}{1}}{estudiante}{estudiantes} de #2}{#1 #3 \ifthenelse{\equal{#1}{1}}{student}{students}}}
 
+% \studentlist{pregrado}{magíster}{doctorado}: "A, B y C." omitiendo los niveles con 0
+\ExplSyntaxOn
+\NewDocumentCommand \studentlist { m m m }
+  {
+    \seq_clear:N \l_tmpa_seq
+    \int_compare:nNnT {#1} > { 0 } { \seq_put_right:Nn \l_tmpa_seq { \nstudents{#1}{pregrado}{undergraduate} } }
+    \int_compare:nNnT {#2} > { 0 } { \seq_put_right:Nn \l_tmpa_seq { \nstudents{#2}{magíster}{M.Sc.} } }
+    \int_compare:nNnT {#3} > { 0 } { \seq_put_right:Nn \l_tmpa_seq { \nstudents{#3}{doctorado}{Ph.D.} } }
+    \seq_use:Nnnn \l_tmpa_seq { ~\tr{y}{and}~ } { ,~ } { ~\tr{y}{and}~ } .
+  }
+\ExplSyntaxOff
+
 \section{\tr{Memorias de título y tesis supervisadas}{Supervised final undergraduate projects and theses}}
-\cvitem{\tr{En progreso}{Ongoing}}{\nstudents{\PTp}{pregrado}{undergraduate}\ifthenelse{\equal{\thing}{\MTp}}{}{, \nstudents{\MTp}{magíster}{M.Sc.}}\ifthenelse{\equal{\thing}{\DTp}}{}{ \tr{y}{and} \nstudents{\DTp}{doctorado}{Ph.D.}}.}
-\cvitem{\tr{Finalizadas}{Finished}}{\nstudents{\PTf}{pregrado}{undergraduate} \tr{y}{and} \nstudents{\MTf}{magíster}{M.Sc.}.}
+\cvitem{\tr{En progreso}{Ongoing}}{\studentlist{\PTp}{\MTp}{\DTp}}
+\cvitem{\tr{Finalizadas}{Finished}}{\studentlist{\PTf}{\MTf}{\DTf}}
 \section{\tr{Comisión evaluadora de memorias de título y tesis}{Final undergraduate projects and theses assessment committee}}
 \cvitem{}{\MTr ~\tr{Memorias de título}{final undergraduate projects}, \TMr ~\tr{tesis de magíster y}{M.Sc. theses, and} \TDr ~\tr{tesis de doctorado}{Ph.D. theses}.}
 } %% no quitar, las referencias se comienzan a juntar palabras
