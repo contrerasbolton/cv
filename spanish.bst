@@ -535,7 +535,7 @@ MACRO {access} {"\myurls{https://ieeeaccess.ieee.org}{IEEE Access}"}
 MACRO {fsmj} {"\myurls{https://link.springer.com/journal/10696}{Flexible Services and Manufacturing Journal}"}
 MACRO {anor} {"\myurls{https://link.springer.com/journal/10479}{Annals of Operations Research}"}
 MACRO {orij} {"\myurls{https://link.springer.com/journal/12351}{Operational Research}"}
-MACRO {ijpr} {"\myurls{tandfonline.com/journals/tprs20}{International Journal of Production Research}"}
+MACRO {ijpr} {"\myurls{https://www.tandfonline.com/journals/tprs20}{International Journal of Production Research}"}
 
 FUNCTION {bibinfo.check}
 { swap$
@@ -661,7 +661,7 @@ FUNCTION {format.issn}
   { "" }
     {
       %%new.block
-      ". \myurls{https://www.webofscience.com/wos/author/record/706245/}{" * " Indexada en WoS, " * issn escape.url.characters  * "}" *
+      "\myurls{https://www.webofscience.com/wos/author/record/706245/}{Indexada en WoS, " issn escape.url.characters  * "}" *
     }
   if$
 }
@@ -1119,6 +1119,7 @@ FUNCTION {article}
   format.doi output
   new.block
   format.note output
+  new.block
   format.issn output
   fin.entry
 }
