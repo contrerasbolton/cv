@@ -76,7 +76,10 @@ subirlos a GitHub. Los PDF no se versionan.
 | `\pdfmeta{título}`       | título de las propiedades del PDF (publicaciones y tesis)      |
 
 Los datos de contacto y los enlaces a perfiles (`\urlScholar`, `\urlOrcid`, …)
-están en `preamble.tex`.
+están en `preamble.tex`. Ahí también está el cargo actual (`\cargo`,
+`\cargodesde`, `\departamento`, `\universidad`, `\oficina`), que se usa en
+"Información de contacto" y en "Posición actual": al cambiar de cargo basta con
+editarlo ahí y agregar el cargo anterior a "Posiciones pasadas".
 
 ## Tareas habituales
 

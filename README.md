@@ -75,7 +75,10 @@ can be changed) and asks whether to push to GitHub. PDFs are not versioned.
 | `\pdfmeta{title}`        | title in the PDF properties (publications and theses)          |
 
 Contact details and profile links (`\urlScholar`, `\urlOrcid`, …) are in
-`preamble.tex`.
+`preamble.tex`. So is the current position (`\cargo`, `\cargodesde`,
+`\departamento`, `\universidad`, `\oficina`), used in "Contact information"
+and "Current position": when it changes, edit it there and add the previous
+position to "Past positions".
 
 ## Common tasks
 
