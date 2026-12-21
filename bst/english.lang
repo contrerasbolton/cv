@@ -187,7 +187,7 @@ MACRO {coAdvisorLG}{"co-supervised with Lisdelys González"}
 
 MACRO {BSC1}{"A metaheuristic for solving the {G}oogle machine reassignment problem"}
 
-MACRO {BSC2}{"A lagrangian matheuristic for the multidimensional knapsack problem"}
+MACRO {BSC2}{"A Lagrangian matheuristic for the multidimensional knapsack problem"}
 
 MACRO {BSC3}{"A metaheuristic for the last‐mile delivery problem during a major infectious disease outbreak"}
 
