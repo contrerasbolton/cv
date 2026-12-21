@@ -142,19 +142,19 @@
 \DeclareRobustCommand*\mit{\@fontswitch\relax\mathnormal}
 
 % Pie de página de moderncv:
-% - deja a propósito una línea en blanco sobre la dirección, por eso fancyhdr
+% - deja a propósito una línea en blanco sobre el pie, por eso fancyhdr
 %   avisa "\footskip is too small"; se desactiva el aviso (el pie no se mueve).
-% - mide el número de página con "1/N", así que desde la página 10 ("10/N") se
-%   sale del margen. Se mide con "N/N" y se alinea a la derecha.
+% - \maketitle arma el pie con \makecvfoot; se reemplaza por dos líneas
+%   centradas: \footertext (nombre · universidad · correo) y "página/total".
 \f@nch@checkfalse
-\AtEndPreamble{\AtBeginDocument{%
-  \@ifundefined{r@lastpage}{}{%
-    \ifthenelse{\pageref{lastpage}>1}{%
-      \settowidth{\pagenumberwidth}{\color{color2}\pagenumberfont\strut\pageref{lastpage}/\pageref{lastpage}}%
-      \addtolength{\pagenumberwidth}{1pt}% los dígitos en cursiva no tienen todos el mismo ancho
-      \fancypagestyle{plain}{%
-        \fancyfoot[r]{\parbox[b]{\pagenumberwidth}{\raggedleft\color{color2}\pagenumberfont\strut\thepage/\protect\NoHyper\pageref{lastpage}\protect\endNoHyper}}}%
-      \pagestyle{plain}}{}}}}
+\AtEndPreamble{\renewcommand*{\makecvfoot}{%
+  \fancypagestyle{plain}{%
+    \fancyfoot[r]{}%
+    \fancyfoot[c]{\parbox[b]{\textwidth}{\centering\color{addresscolor}\addressfont
+      \vspace{\baselineskip}\strut{\small\footertext}\\
+      \strut{\small\color{color2}\pagenumberfont\thepage
+        \@ifundefined{r@lastpage}{}{/\NoHyper\pageref{lastpage}\endNoHyper}}}}}%
+  \pagestyle{plain}}}
 \makeatother
 
 % ----------------------------------------------------------------------------------
@@ -202,6 +202,8 @@
 \newcommand{\udecicon}{\makebox[1em][c]{\raisebox{-0.3ex}{\includegraphics[height=2.3ex]{img/udec.png}}}}
 
 \name{Carlos}{Contreras Bolton}
+% pie de página de todos los documentos (en publicaciones y tesis \name es el título)
+\newcommand{\footertext}{\mbox{Carlos Contreras Bolton\enspace·\enspace\universidad\enspace·\enspace\emailsymbol\emaillink{\correo}}}
 % sin \address: la dirección ya está en el contacto y no se repite en el pie
 \email{\correo}
 
