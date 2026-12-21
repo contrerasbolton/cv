@@ -60,6 +60,7 @@ subirlos a GitHub. Los PDF no se versionan.
 | `supervisor*.bib`      | tesis terminadas: `Pregrado`, `Master`, `Doctorado`           |
 | `citations.txt`        | métricas exportadas (ver más abajo)                           |
 | `bst/cv.bst.in`        | estilo bibliográfico común                                    |
+| `img/udec.png`         | escudo de la Universidad de Concepción (blanco y negro), ícono del perfil UdeC |
 | `bst/english.lang`, `bst/spanish.lang` | textos de cada idioma: palabras del estilo, meses, ciudades, programas, títulos de tesis y revistas |
 
 ## Macros principales
@@ -70,13 +71,15 @@ subirlos a GitHub. Los PDF no se versionan.
 | `\short{corto}{largo}`   | texto según si es la versión corta o la completa               |
 | `\myurl{url}`            | enlace que muestra la propia URL                               |
 | `\myurls{url}{texto}`    | enlace con texto                                               |
+| `\profile{ícono}{url}{texto}` | ícono más texto enlazado, como en "Perfiles académicos" (url vacía: texto sin enlace) |
 | `\monthyear`             | mes y año actuales, en el idioma del documento                 |
 | `\review{tipo}{n}{url}{nombre}` | una revisión; ver `reviews.tex`                         |
 | `\metric{fuente.dato}`   | un valor de `citations.txt`, p. ej. `\metric{google.citations}` (fuentes: `google`, `wos`, `scopus`, `researchgate`; datos: `articles`, `articles5`, `citations`, `hindex`) |
 | `\pdfmeta{título}`       | título de las propiedades del PDF (publicaciones y tesis)      |
 
 Los datos de contacto y los enlaces a perfiles (`\urlScholar`, `\urlOrcid`, …)
-están en `preamble.tex`. Ahí también está el cargo actual (`\cargo`,
+y los identificadores que se muestran en "Perfiles académicos" (`\idOrcid`,
+`\idScopus`, `\idResearcherID`, `\idLinkedin`, `\idGithub`) están en `preamble.tex`. Ahí también está el cargo actual (`\cargo`,
 `\cargodesde`, `\departamento`, `\universidad`, `\oficina`), que se usa en
 "Información de contacto" y en "Posición actual": al cambiar de cargo basta con
 editarlo ahí y agregar el cargo anterior a "Posiciones pasadas".

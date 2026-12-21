@@ -59,6 +59,7 @@ can be changed) and asks whether to push to GitHub. PDFs are not versioned.
 | `supervisor*.bib`      | finished theses: `Pregrado` (undergraduate), `Master`, `Doctorado` (Ph.D.) |
 | `citations.txt`        | exported metrics (see below)                                  |
 | `bst/cv.bst.in`        | shared bibliography style                                     |
+| `img/udec.png`         | Universidad de Concepción coat of arms (black and white), icon of the UdeC profile |
 | `bst/english.lang`, `bst/spanish.lang` | per-language text: style words, months, cities, programs, thesis titles and journals |
 
 ## Main macros
@@ -69,13 +70,15 @@ can be changed) and asks whether to push to GitHub. PDFs are not versioned.
 | `\short{short}{full}`    | text depending on whether this is the short or full version    |
 | `\myurl{url}`            | link that shows the URL itself                                 |
 | `\myurls{url}{text}`     | link with text                                                 |
+| `\profile{icon}{url}{text}` | icon plus linked text, as in "Academic profiles" (empty url: plain text) |
 | `\monthyear`             | current month and year, in the document language               |
 | `\review{type}{n}{url}{name}` | one review entry; see `reviews.tex`                       |
 | `\metric{source.field}`  | a value from `citations.txt`, e.g. `\metric{google.citations}` (sources: `google`, `wos`, `scopus`, `researchgate`; fields: `articles`, `articles5`, `citations`, `hindex`) |
 | `\pdfmeta{title}`        | title in the PDF properties (publications and theses)          |
 
-Contact details and profile links (`\urlScholar`, `\urlOrcid`, …) are in
-`preamble.tex`. So is the current position (`\cargo`, `\cargodesde`,
+Contact details and profile links (`\urlScholar`, `\urlOrcid`, …) and the
+identifiers shown in "Academic profiles" (`\idOrcid`, `\idScopus`,
+`\idResearcherID`, `\idLinkedin`, `\idGithub`) are in `preamble.tex`. So is the current position (`\cargo`, `\cargodesde`,
 `\departamento`, `\universidad`, `\oficina`), used in "Contact information"
 and "Current position": when it changes, edit it there and add the previous
 position to "Past positions".

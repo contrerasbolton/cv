@@ -32,29 +32,38 @@
 \maketitle
 
 \section{\tr{Información de contacto}{Contact information}}
-\textbf{\cargo}\\
-\departamento\\
-\universidad\\
-\oficina\\
-\AddressOfficial
+\noindent%
+\begin{minipage}[t]{0.55\linewidth}
+  \textbf{\cargo}\\
+  \departamento\\
+  \universidad\\
+  \oficina\\
+  \AddressOfficial
+\end{minipage}%
+\begin{minipage}[t]{0.45\linewidth}
+  \profile{\faHome}{\urlHome}{\homeShort}\\
+  \profile{\faEnvelope}{mailto:\correo}{\correo}\\
+  \profile{\faPhone}{}{\telefono}
+\end{minipage}%
 
-% separación entre íconos: 5 espacios, igual en ambos idiomas
-\newcommand{\iconsep}{\ \ \ \ \ }
-{
-\section{\texorpdfstring{% íconos en el título; en el índice del PDF dice "Perfiles"
-  \myurls{\urlScholar}{\aiGoogleScholar}\iconsep
-  \myurls{\urlScopus}{\aiScopusSquare}\iconsep
-  \myurls{\urlClarivate}{\aiClarivate}\iconsep
-  \myurls{\urlResearchGate}{\aiResearchGate}\iconsep
-  \myurls{\urlOrcid}{\aiOrcid}\iconsep
-  \myurls{\urlDblp}{\aidblp}\iconsep
-  \myurls{\urlLinkedin}{\faLinkedin}\iconsep
-  \myurls{\urlGithub}{\faGithub}
-  }{\tr{Perfiles}{Profiles}}}
-  \faHome~\myurl{\urlHome}\\
-  \faEnvelope~\myurl{\correo}\\
-  \faPhone~\telefono
-}
+% perfiles: ícono + identificador o nombre de usuario (enlazado), 3 columnas
+\section{\tr{Perfiles académicos}{Academic profiles}}
+\noindent%
+\begin{minipage}[t]{0.37\linewidth}
+  \profile{\aiOrcid}{\urlOrcid}{ORCID: \idOrcid}\\
+  \profile{\aiScopusSquare}{\urlScopus}{Scopus: \idScopus}\\
+  \profile{\aiClarivate}{\urlClarivate}{ResearcherID: \idResearcherID}
+\end{minipage}%
+\begin{minipage}[t]{0.33\linewidth}
+  \profile{\aiGoogleScholar}{\urlScholar}{Google Scholar}\\
+  \profile{\aiResearchGate}{\urlResearchGate}{ResearchGate}\\
+  \profile{\aidblp}{\urlDblp}{dblp}
+\end{minipage}%
+\begin{minipage}[t]{0.30\linewidth}
+  \profile{\udecicon}{\urlUdec}{\tr{Perfil UdeC}{UdeC profile}}\\
+  \profile{\faLinkedin}{\urlLinkedin}{\idLinkedin}\\
+  \profile{\faGithub}{\urlGithub}{\idGithub}
+\end{minipage}%
 
 \footnotetext[1]{\tr{Última actualización en}{Last updated in} \monthyear}
 

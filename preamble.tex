@@ -185,12 +185,24 @@
 \newcommand{\urlWOS}{https://app.webofknowledge.com/author/\#/record/5462071}
 \newcommand{\urlResearchGate}{https://www.researchgate.net/profile/Carlos\_Contreras\_Bolton}
 \newcommand{\urlOrcid}{https://orcid.org/0000-0001-9549-4143}
+% identificadores visibles en papel (bloque de contacto del CV)
+\newcommand{\idOrcid}{0000-0001-9549-4143}
+\newcommand{\idScopus}{55097104500}
+\newcommand{\idResearcherID}{D-9624-2016}
+\newcommand{\idLinkedin}{carloscontrerasbolton}
+\newcommand{\idGithub}{contrerasbolton}
+\newcommand{\homeShort}{sites.google.com/view/ccontrerasbolton}
+% \profile{ícono}{url}{texto}: ícono alineado + texto enlazado (sin url: texto plano)
+\newcommand{\profile}[3]{\makebox[1.3em][l]{#1}\ifstrempty{#2}{#3}{\myurls{#2}{#3}}}
 \newcommand{\urlDblp}{https://dblp.org/pers/hd/b/Bolton:Carlos\_Contreras}
 \newcommand{\urlLinkedin}{https://www.linkedin.com/in/carloscontrerasbolton/}
 \newcommand{\urlGithub}{https://github.com/contrerasbolton}
+\newcommand{\urlUdec}{https://postgrado.udec.cl/catalogo/academico/carlos-emilio-contreras-bolton}
+% escudo UdeC en blanco y negro, a la altura de los íconos
+\newcommand{\udecicon}{\makebox[1em][c]{\raisebox{-0.3ex}{\includegraphics[height=2.3ex]{img/udec.png}}}}
 
 \name{Carlos}{Contreras Bolton}
-\address{\AddressOfficial}{}
+% sin \address: la dirección ya está en el contacto y no se repite en el pie
 \email{\correo}
 
 % \pdfmeta{título}: propiedades del PDF (autor, título) en documentos donde \name

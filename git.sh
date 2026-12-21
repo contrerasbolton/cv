@@ -8,7 +8,7 @@ cd "$(dirname "$0")" || exit 1
 # Mes en inglés independiente del idioma del sistema (evita el error de bash con "08" y "09")
 tag1="Updated $(LC_ALL=C date +'%b, %Y')"
 
-git add ./*.tex ./*.bib bst/ compile.sh git.sh citations.txt .gitignore README.md README.es.md
+git add ./*.tex ./*.bib bst/ img/ compile.sh git.sh citations.txt .gitignore README.md README.es.md
 git status
 echo
 echo "Is this tag for the commit correct?: $tag1"
