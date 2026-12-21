@@ -44,7 +44,10 @@
 \usepackage[resetlabels]{multibib}
 \usepackage{etaremune}
 
-% Numeración inversa de la bibliografía
+% Numeración inversa de la bibliografía (la más reciente con el número mayor).
+% Con \bibascendingtrue antes de una bibliografía, se numera 1, 2, 3, ... (se usa en
+% las publicaciones seleccionadas del CV corto).
+\newif\ifbibascending
 \makeatletter
 \AtBeginDocument{%%% natbib redefine el entorno aquí
 \renewenvironment{thebibliography}[1]
@@ -52,7 +55,12 @@
   \settowidth{\dimen0}{#1.}%
   \setlength{\dimen2}{\dimen0}%
   \addtolength{\dimen2}{\labelsep}
-  \begin{etaremune}[labelwidth=\dimen0,leftmargin=\dimen2]
+  \ifbibascending
+    \begin{list}{\arabic{enumi}.}{\usecounter{enumi}%
+      \setlength{\labelwidth}{\dimen0}\setlength{\leftmargin}{\dimen2}}%
+  \else
+    \begin{etaremune}[labelwidth=\dimen0,leftmargin=\dimen2]
+  \fi
   \ifNAT@openbib
     \renewcommand\newblock{\par}%
   \else
@@ -66,7 +74,7 @@
   \let\citeN\cite\let\shortcite\cite\let\citeasnoun\cite}
  {\bibitem@fin\bibpostamble
   \def\@noitemerr{\PackageWarning{natbib}{Empty `thebibliography' environment}}%
-  \end{etaremune}
+  \ifbibascending\end{list}\else\end{etaremune}\fi
   \bibcleanup}
 }%%% fin de \AtBeginDocument
 
@@ -84,6 +92,32 @@
 \usepackage{ifthen}
 \usepackage{booktabs}   % líneas de tabla modernas (\toprule, \midrule, \bottomrule)
 \usepackage{needspace}  % \needspace: mantiene un título junto a lo que sigue
+% \cvitembreakable[espacio]{etiqueta}{texto}: como \cvitem, pero si el texto es
+% más largo que la etiqueta se escribe como un párrafo normal que puede seguir en
+% la página siguiente (\cvitem es una tabla y salta entera, dejando espacio en
+% blanco). Si el texto es igual o más corto, se usa \cvitem tal cual.
+\newsavebox{\cvlabelbox}
+\newsavebox{\cvtextbox}
+\newcommand{\cvitembreakable}[3][.25em]{%
+  \par
+  \sbox{\cvlabelbox}{\parbox[t]{\hintscolumnwidth}{\raggedleft\hintstyle{#2}}}%
+  \sbox{\cvtextbox}{\parbox[t]{\maincolumnwidth}{#3}}%
+  \ifdim\dp\cvtextbox>\dp\cvlabelbox
+    {\leftskip=\dimexpr\hintscolumnwidth+\separatorcolumnwidth\relax
+      \parindent=0pt\noindent\strut
+      \llap{\raisebox{0pt}[\height][0pt]{\usebox{\cvlabelbox}}\hspace{\separatorcolumnwidth}}%
+      #3\par}%
+    \addvspace{#1}%
+  \else
+    \cvitem[#1]{#2}{#3}%
+  \fi}
+
+% Cortes de página lo más abajo posible: moderncv usa \raggedbottom, pero en LaTeX
+% eso no evita que TeX prefiera cortar antes de un título y deje media página en
+% blanco cuando lo que sigue no se puede estirar. Un \topskip elástico (como el
+% \raggedbottom de TeX básico) lo corrige; no cambia el aspecto de las páginas.
+\addtolength{\topskip}{0pt plus 60pt}
+
 % Ningún título de sección o subsección queda solo al pie de una página: si no
 % caben el título y unas líneas de contenido, pasa a la página siguiente.
 \AtBeginDocument{%
@@ -117,6 +151,7 @@
   \@ifundefined{r@lastpage}{}{%
     \ifthenelse{\pageref{lastpage}>1}{%
       \settowidth{\pagenumberwidth}{\color{color2}\pagenumberfont\strut\pageref{lastpage}/\pageref{lastpage}}%
+      \addtolength{\pagenumberwidth}{1pt}% los dígitos en cursiva no tienen todos el mismo ancho
       \fancypagestyle{plain}{%
         \fancyfoot[r]{\parbox[b]{\pagenumberwidth}{\raggedleft\color{color2}\pagenumberfont\strut\thepage/\protect\NoHyper\pageref{lastpage}\protect\endNoHyper}}}%
       \pagestyle{plain}}{}}}}
@@ -317,4 +352,7 @@
     \ior_close:N \g__cv_bib_ior
     \tl_gset:Ne #2 { \int_use:N \l__cv_bib_count_int }
   }
+
+% \countitems{\lista}: número de elementos de una lista separada por comas
+\NewExpandableDocumentCommand \countitems { m } { \clist_count:N #1 }
 \ExplSyntaxOff

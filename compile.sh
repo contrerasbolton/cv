@@ -28,7 +28,7 @@ TESIS="Pregrado Master Doctorado"
 declare -A TEX=(  [cv_en]=CV.tex [shortCV_en]=CV.tex [cv_es]=CV.tex [shortCV_es]=CV.tex
                   [pub_en]=publicaciones.tex [pub_es]=publicaciones.tex
                   [tesis_en]=tesis.tex [tesis_es]=tesis.tex )
-declare -A BIBS=( [cv_en]=$PUBS [shortCV_en]="" [cv_es]=$PUBS [shortCV_es]=""
+declare -A BIBS=( [cv_en]=$PUBS [shortCV_en]=Seleccionadas [cv_es]=$PUBS [shortCV_es]=Seleccionadas
                   [pub_en]=$PUBS [pub_es]=$PUBS
                   [tesis_en]=$TESIS [tesis_es]=$TESIS )
 ALL="cv_en shortCV_en cv_es shortCV_es pub_en pub_es tesis_en tesis_es"

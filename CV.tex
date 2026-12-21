@@ -16,6 +16,14 @@
   {\tr{Capítulos de libros}{Book chapters}},%
   {\tr{Conferencias indexadas}{Proceedings of indexed conferences}},%
   {\tr{Otras conferencias y charlas internacionales}{Other international conferences and talks}}}
+% Publicaciones seleccionadas del CV corto: claves de publicacionesRevista.bib,
+% de la más antigua a la más reciente (se imprimen al revés, con la más reciente
+% arriba, igual que en el CV completo). El título muestra "10 de 26" solo.
+\newcommand{\selectedkeys}{Contreras20,Contreras20b,Contreras23c,Contreras24a,Contreras24b,
+                           Contreras25a,Contreras25c,Contreras25e,Contreras26a,Contreras26b}
+\bibentrycount{publicacionesRevista}{\nrevista}
+\newcites{Seleccionadas}{\tr{Publicaciones seleccionadas (\countitems{\selectedkeys} de \nrevista~artículos en revistas)}%
+  {Selected publications (\countitems{\selectedkeys} of \nrevista~journal articles)}}
 
 % ----------------------------------------------------------------------------------
 % content
@@ -83,6 +91,16 @@
    \tr{Supervisores}{Advisors}: Rubén Carvajal Schiaffino - Víctor Parada}
 
 % ----------------------------------------------------------------------------------
+\short{ % solo en la versión corta: publicaciones seleccionadas (\selectedkeys, arriba) y métricas
+\nociteSeleccionadas{\selectedkeys}
+\bibliographystyleSeleccionadas{\tr{spanish}{english}}
+\bibascendingtrue   % numeración 1, 2, 3, ... (la más reciente es la 1)
+\bibliographySeleccionadas{publicacionesRevista}
+\bibascendingfalse
+\input{metrics.tex}
+}{}
+
+% ----------------------------------------------------------------------------------
 \section{\tr{Proyectos de investigación}{Research grants}}
 \cventry{2026}
   {\tr{FOVI: Fomento a la Vinculación Internacional (ANID)}{FOVI: International Partnerships Promotion (ANID)}}
@@ -99,6 +117,25 @@
   {\tr{Generación automática de algoritmos metaheurísticos para variantes del problema del vendedor viajero}
       {Automatic generation of metaheuristic algorithms for variants of the traveling salesman problem}}
   {\tr{Código}{Project number} 220.097.016-INI}{\textbf{\tr{Investigador Principal}{Principal Investigator}}.}{}
+
+% ----------------------------------------------------------------------------------
+\input{supervision.tex}
+
+% ----------------------------------------------------------------------------------
+\section{\tr{Premios y reconocimientos}{Honors and awards}}
+\cventry{\nov 2015}{\tr{Beca Doctorado en el extranjero - Becas Chile 2015}{Ph.D. scholarship abroad - Becas Chile 2015}}
+  {Comisión Nacional de Investigación Científica y Tecnológica (CONICYT).}{}{}
+  {\tr{Beca para realizar estudios conducentes a la obtención del grado académico de Doctor en instituciones de excelencia en el exterior.}
+      {Scholarship to pursue a doctoral degree at institutions of excellence abroad.}}
+\cventry{\jul 2013}{Google Scholars' Retreat}{Google.}{}{}
+  {\tr{Como becario de Google Latam me invitaron a la oficina de Google en Nueva York con otros becarios de América Latina y EE. UU. para celebrar los logros, interactuar con otros estudiosos y escuchar charlas de los ingenieros de Google.}
+      {As a Google Latam scholarship recipient I was invited to a Google office in NYC with other recipients from Latin America and the USA to celebrate accomplishments, interact with fellow scholars, and hear talks from Google engineers.}}
+\cventry{\mar 2013}{\tr{Google USACH Scholarship}{Google Latin America Scholarship}}{Google.}{}{}
+  {\tr{Premiado con la beca Google en el marco del convenio Google University Programs que busca recompensar a estudiantes de diversos orígenes para incentivar la excelencia en los estudios y promover que se conviertan en modelos a seguir y líderes activos en el campo de la ingeniería informática.}
+      {Scholarship awarded based on the strength of academic background and demonstrated passion for Computer Science.}}
+
+% ----------------------------------------------------------------------------------
+\short{\input{reviews.tex}}{} % el CV completo las muestra al final, junto a las métricas
 
 % ----------------------------------------------------------------------------------
 \section{\tr{Posiciones pasadas}{Past positions}}
@@ -134,6 +171,7 @@
 \cventry{\tr{Desde}{From} 2020}{\tr{Profesor Asistente}{Assistant Professor}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
 
 % ----------------------------------------------------------------------------------
+\needspace{5.5\baselineskip}% sección seguida de subsección: ambas con contenido
 \section{\tr{Servicios docentes}{Teaching service}}
 \subsection{\tr{Pregrado}{Undergraduate}}
 \cventry{\tr{Desde}{From} \oct 2026}{\tr{Miembro del consejo de carrera de Ingeniería Civil Industrial}{Member of the Industrial Engineering Program Council}}{Departamento de Ingeniería Industrial}{Universidad de Concepción.}{}{}
@@ -157,6 +195,7 @@
 
 % ----------------------------------------------------------------------------------
 \short{}{ % no aparece en la versión corta
+\needspace{9\baselineskip}% sección seguida de dos subsecciones
 \section{\tr{Experiencia en docencia}{Teaching experience}}
 \subsection{Universidad de Concepción}
 \subsection{\tr{Pregrado}{Undergraduate}}
@@ -236,22 +275,6 @@
 } % fin \short
 
 % ----------------------------------------------------------------------------------
-\input{supervision.tex}
-
-% ----------------------------------------------------------------------------------
-\section{\tr{Premios y reconocimientos}{Honors and awards}}
-\cventry{\nov 2015}{\tr{Beca Doctorado en el extranjero - Becas Chile 2015}{Ph.D. scholarship abroad - Becas Chile 2015}}
-  {Comisión Nacional de Investigación Científica y Tecnológica (CONICYT).}{}{}
-  {\tr{Beca para realizar estudios conducentes a la obtención del grado académico de Doctor en instituciones de excelencia en el exterior.}
-      {Scholarship to pursue a doctoral degree at institutions of excellence abroad.}}
-\cventry{\jul 2013}{Google Scholars' Retreat}{Google.}{}{}
-  {\tr{Como becario de Google Latam me invitaron a la oficina de Google en Nueva York con otros becarios de América Latina y EE. UU. para celebrar los logros, interactuar con otros estudiosos y escuchar charlas de los ingenieros de Google.}
-      {As a Google Latam scholarship recipient I was invited to a Google office in NYC with other recipients from Latin America and the USA to celebrate accomplishments, interact with fellow scholars, and hear talks from Google engineers.}}
-\cventry{\mar 2013}{\tr{Google USACH Scholarship}{Google Latin America Scholarship}}{Google.}{}{}
-  {\tr{Premiado con la beca Google en el marco del convenio Google University Programs que busca recompensar a estudiantes de diversos orígenes para incentivar la excelencia en los estudios y promover que se conviertan en modelos a seguir y líderes activos en el campo de la ingeniería informática.}
-      {Scholarship awarded based on the strength of academic background and demonstrated passion for Computer Science.}}
-
-% ----------------------------------------------------------------------------------
 \short{}{ % no aparece en la versión corta
 \section{\tr{Participación en escuelas}{Schools attended}}
 \cventry{\jan 2017}{Winter School on Network Optimization 6\textsuperscript{th} edition}{Centro de Matemática, Aplicações Fundamentais e Investigação Operacional}{Faculdade de Ciências, Universidade de Lisboa}{Estoril, Portugal.}
@@ -290,20 +313,21 @@
 } % fin \short
 
 % ----------------------------------------------------------------------------------
-\section{\tr{Conocimientos computacionales}{Computer skills}}
-\cvitem{\tr{Programación}{Programming}}{C/C++, Java, Python, Julia, HTML, PHP, JSP, Bash, Perl, Ruby \tr{y}{and} JavaScript.}
-\cvitem{\tr{Bibliotecas}{Libraries}}{GTK, MPI, OpenMP, Django \tr{y}{and} Pthreads.}
-\cvitem{\tr{Software científico}{Scientific Software}}{LaTeX, MATLAB, Octave, Maple, R, Gurobi, CPLEX \tr{y}{and} AMPL.}
-
-% ----------------------------------------------------------------------------------
 \section{\tr{Idiomas}{Languages}}
 \cventry{\tr{Español}{Spanish}}{\tr{Lengua materna}{Mother tongue}}{}{}{}{}
 \cventry{\tr{Inglés}{English}}{\tr{Bueno}{Good}}{}{}{}{}
 \cventry{\tr{Italiano}{Italian}}{\tr{Bueno}{Good}}{}{}{}{}
 
 % ----------------------------------------------------------------------------------
-\input{reviews.tex}
-\input{metrics.tex}
+\section{\tr{Conocimientos computacionales}{Computer skills}}
+\cvitem{\tr{Programación}{Programming}}{C/C++, Java, Python, Julia, HTML, PHP, JSP, Bash, Perl, Ruby \tr{y}{and} JavaScript.}
+\cvitem{\tr{Bibliotecas}{Libraries}}{GTK, MPI, OpenMP, Django \tr{y}{and} Pthreads.}
+\cvitem{\tr{Software científico}{Scientific Software}}{LaTeX, MATLAB, Octave, Maple, R, Gurobi, CPLEX \tr{y}{and} AMPL.}
+
+% ----------------------------------------------------------------------------------
+% CV completo: revisiones, métricas y todas las publicaciones al final
+% (el corto las muestra más arriba)
+\short{}{\input{reviews.tex}\input{metrics.tex}}
 \input{papers.tex}
 
 \end{document}

@@ -8,7 +8,7 @@ una sola fuente. Produce ocho PDF:
 | Documento              | Fuente              | Contenido                                          |
 |------------------------|---------------------|----------------------------------------------------|
 | `cv_es`, `cv_en`       | `CV.tex`            | CV completo                                        |
-| `shortCV_es`, `shortCV_en` | `CV.tex`            | CV corto (sin publicaciones ni algunos apartados)  |
+| `shortCV_es`, `shortCV_en` | `CV.tex`            | CV corto (publicaciones seleccionadas, menos apartados) |
 | `pub_es`, `pub_en`     | `publicaciones.tex` | revisiones, métricas y lista de publicaciones      |
 | `tesis_es`, `tesis_en` | `tesis.tex`         | tesis supervisadas                                 |
 
@@ -162,6 +162,14 @@ Los totales de tesis terminadas se cuentan solos desde los `.bib`.
   uno que no es numérico, LaTeX avisa y muestra `??`.
 - **Tesis en curso y comisiones** (`supervision.tex`): `\PTp`, `\MTp`, `\DTp`
   (en curso) y `\MTr`, `\TMr`, `\TDr` (revisadas como comisión).
+
+### Elegir las publicaciones seleccionadas del CV corto
+
+Los CV cortos muestran una selección de artículos en vez de todas las
+publicaciones. Las claves se editan en `\selectedkeys`, al inicio de `CV.tex`,
+**de la más antigua a la más reciente**: se imprimen al revés, con la más
+reciente arriba, igual que en el CV completo. El título muestra la cantidad
+("10 de 26 artículos en revistas") automáticamente.
 
 ### Agregar o cambiar texto del CV
 

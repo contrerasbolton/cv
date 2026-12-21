@@ -8,7 +8,7 @@ a single source. It produces eight PDFs:
 | Document               | Source              | Contents                                         |
 |------------------------|---------------------|--------------------------------------------------|
 | `cv_es`, `cv_en`       | `CV.tex`            | full CV                                          |
-| `shortCV_es`, `shortCV_en` | `CV.tex`            | short CV (no publications, fewer sections)       |
+| `shortCV_es`, `shortCV_en` | `CV.tex`            | short CV (selected publications, fewer sections) |
 | `pub_es`, `pub_en`     | `publicaciones.tex` | reviews, metrics and list of publications        |
 | `tesis_es`, `tesis_en` | `tesis.tex`         | supervised theses                                |
 
@@ -163,6 +163,14 @@ Totals of finished theses are counted from the `.bib` files automatically.
   or not numeric, LaTeX warns and prints `??`.
 - **Ongoing theses and committees** (`supervision.tex`): `\PTp`, `\MTp`, `\DTp`
   (ongoing) and `\MTr`, `\TMr`, `\TDr` (reviewed as committee member).
+
+### Choose the selected publications of the short CV
+
+The short CVs list a selection of journal articles instead of all
+publications. Edit the keys in `\selectedkeys` at the top of `CV.tex`,
+**from oldest to newest**: they are printed in reverse order, newest first, as
+in the full CV. The section title shows the count ("10 of 26 journal
+articles") automatically.
 
 ### Add or change CV text
 
