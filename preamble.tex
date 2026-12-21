@@ -84,6 +84,15 @@
 \usepackage{ifthen}
 \usepackage{booktabs}   % líneas de tabla modernas (\toprule, \midrule, \bottomrule)
 \usepackage{needspace}  % \needspace: mantiene un título junto a lo que sigue
+% Ningún título de sección o subsección queda solo al pie de una página: si no
+% caben el título y unas líneas de contenido, pasa a la página siguiente.
+\AtBeginDocument{%
+  \NewCommandCopy{\cvsectionorig}{\section}%
+  \NewCommandCopy{\cvsubsectionorig}{\subsection}%
+  \RenewDocumentCommand{\section}{sm}{\needspace{4\baselineskip}%
+    \IfBooleanTF{#1}{\cvsectionorig*{#2}}{\cvsectionorig{#2}}}%
+  \RenewDocumentCommand{\subsection}{sm}{\needspace{3\baselineskip}%
+    \IfBooleanTF{#1}{\cvsubsectionorig*{#2}}{\cvsubsectionorig{#2}}}}
 % fontawesome5 ya lo carga moderncv (no cargar fontawesome v4: son incompatibles)
 
 % Comandos antiguos de fuente ({\bf ...}), usados por el estilo bibliográfico
