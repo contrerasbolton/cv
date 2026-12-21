@@ -32,19 +32,20 @@
 \maketitle
 
 \section{\tr{Información de contacto}{Contact information}}
+% dos columnas de ancho natural; el espacio sobrante se reparte entre el centro y la derecha
 \noindent%
-\begin{minipage}[t]{0.55\linewidth}
+\begin{tabular}[t]{@{}l@{}}
   \textbf{\cargo}\\
   \departamento\\
   \universidad\\
-  \oficina\\
-  \AddressOfficial
-\end{minipage}%
-\begin{minipage}[t]{0.45\linewidth}
+  \oficina
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}l@{}}
   \profile{\faHome}{\urlHome}{\homeShort}\\
   \profile{\faEnvelope}{mailto:\correo}{\correo}\\
-  \profile{\faPhone}{}{\telefono}
-\end{minipage}%
+  \profile{\faPhone}{}{\telefono}\\
+  \profile{\faMapMarker*}{}{\AddressOfficial}
+\end{tabular}%
 
 % perfiles: ícono + identificador o nombre de usuario (enlazado), 3 columnas
 \section{\tr{Perfiles académicos}{Academic profiles}}
