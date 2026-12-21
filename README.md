@@ -3,12 +3,12 @@
 **English** | [Español](README.es.md)
 
 Academic CV in LaTeX (moderncv + multibib), in Spanish and English, built from
-a single source. It produces seven PDFs:
+a single source. It produces eight PDFs:
 
 | Document               | Source              | Contents                                         |
 |------------------------|---------------------|--------------------------------------------------|
 | `cv_es`, `cv_en`       | `CV.tex`            | full CV                                          |
-| `shortCV_en`           | `CV.tex`            | short CV (no publications, fewer sections)       |
+| `shortCV_es`, `shortCV_en` | `CV.tex`            | short CV (no publications, fewer sections)       |
 | `pub_es`, `pub_en`     | `publicaciones.tex` | reviews, metrics and list of publications        |
 | `tesis_es`, `tesis_en` | `tesis.tex`         | supervised theses                                |
 
